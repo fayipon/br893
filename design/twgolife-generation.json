@@ -1,0 +1,81 @@
+{
+  "site": "TwGolife",
+  "tool": "image_gen (built-in)",
+  "format": "WebP",
+  "assets": [
+    {
+      "name": "主視覺輪播",
+      "files": [
+        "public/assets/twgolife/dragon-king.webp",
+        "public/assets/twgolife/red-cliffs.webp",
+        "public/assets/twgolife/ocean.webp"
+      ],
+      "sourceSize": [
+        1024,
+        1536
+      ],
+      "crop": {
+        "width": 1024,
+        "height": 506,
+        "top": [
+          3,
+          515,
+          1027
+        ]
+      },
+      "prompt": "Use case: ads-marketing. A production sprite atlas for a premium Taiwanese mobile games portal. Portrait 1280x1536 sheet containing exactly THREE equal-height full-bleed panoramic game key-art strips stacked vertically, edge to edge. Each strip 1280x512 px, aspect 2.5:1. Cuts at 1/3 and 2/3. No borders, no gutters, no grid outlines.\nIn EACH strip: ultra-polished spectacular Asian fantasy game poster CGI illustration. Left 54 percent darker rich colored background, magnificent HUGE four-character Traditional Chinese brush calligraphy headline on one horizontal line across the left half, centered at x=28% y=42% of that strip. Rich chunky metallic gold embossed sparkling beveled lettering with kinetic dry-brush edges, sweeping strokes, flourishes and dark shadow for readability on a phone. Leave darker breathing room right below that title on left for a button to be added later, no button in this artwork. Right 48% an incredibly expressive huge closeup hero looking toward the center, bust fills full height, beautiful lighting. Intense bold colors, luminous highlights, sumptuous detail, clean silhouettes, dynamic perspective. Some sweeping streams of gold coins and glints along outer edges, soft-focus foreground, awesome depth. This is finished high-budget marketing art, not interface. \nTOP third: text EXACTLY \"龍王降臨\" (Traditional Chinese, 龍 王 降 臨). On RIGHT powerful magnificent Chinese dragon king lunging diagonally left out of foaming deep turquoise jade tidal waves with gold scales, long flowing white mane, luminous cyan eyes, regal golden antlers, claws holding a single radiant fiery gold pearl. Moonlit teal ocean palace with warm amber lights and jagged karst mountains in background, golden sparks, dramatic rim light.\nMIDDLE third: text EXACTLY \"赤壁之戰\". RIGHT a heroic adult male Chinese warrior general in ornate ancient golden armor, windswept black hair in a topknot, crimson silk cape streaming, dramatic action pose with a spear. Rich fiery red sunset, distant burning ships, flying embers.\nBOTTOM third: text EXACTLY \"海洋天堂\". RIGHT an expressive friendly shiny blue and white dolphin leaping toward us, a glowing open sunken treasure chest overflowing with gold and jewels, vivid reef fish, bubbles, coral, underwater sunbeams, saturated sapphire blue and violet palette.\nOnly the 3 specified titles. No other text, no subtitles, no numbers, no seals, no logos, no watermarks, no UI, no rounded corners. Three separate panoramas of identical height."
+    },
+    {
+      "name": "品牌、分類、活動及導覽圖示",
+      "files": [
+        "public/assets/twgolife/dragon.webp",
+        "public/assets/twgolife/hot.webp",
+        "public/assets/twgolife/slots.webp",
+        "public/assets/twgolife/fishing.webp",
+        "public/assets/twgolife/table.webp",
+        "public/assets/twgolife/arcade.webp",
+        "public/assets/twgolife/gamepad.webp",
+        "public/assets/twgolife/trophy.webp",
+        "public/assets/twgolife/star.webp",
+        "public/assets/twgolife/home.webp",
+        "public/assets/twgolife/calendar.webp",
+        "public/assets/twgolife/profile.webp",
+        "public/assets/twgolife/wheel.webp",
+        "public/assets/twgolife/chest.webp",
+        "public/assets/twgolife/gift.webp",
+        "public/assets/twgolife/speaker.webp"
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "columns": [
+        0,
+        319,
+        621,
+        934,
+        1254
+      ],
+      "rows": [
+        0,
+        320,
+        628,
+        931,
+        1254
+      ],
+      "maxEdge": 144,
+      "prompt": "Use case: stylized-concept. A production quality 4x4 UI sprite sheet for a premium Taiwanese fantasy game. SQUARE transparent canvas. 16 different isolated separate icons, EXACT four aligned rows and four aligned columns of square cells with equal spacing no grid lines. Keep every object entirely in its own cell with clear transparent gutters, max 80% of each cell. Matching 3D CGI mobile game HUD icons, exceptionally readable at tiny size, smooth chunky rounded shapes, glossy saturated candy enamel in rich deep jade green, cream, warm yellow gold, occasional scarlet-red gemstone accents. Bright metal highlights from upper left, deep amber reflections, thin dark brown outer silhouette rim. Playful, stylized, clean, cinematic studio renders, crisp. No long shadows, no cloud or aura, no text (except the three sevens on the slot machine), no numbers outside slot, no backplate squares, no extra objects, no clipping. \nRow 1 left to right: (1) a majestic brand mark of a CURLING GOLD CHINESE DRAGON HEAD in profile facing left with flowing golden mane forming circular shape around an emerald jade pearl on the bottom left; (2) hot stylized red and orange flame with small yellow center; (3) chunky ruby red and gold classic slot machine showing 777 with side lever; (4) adorable golden orange koi fish with big eyes, jade water splash.\nRow 2 left to right: (1) two fanned white playing cards with bold red heart and black spade, gold coin; (2) arcade joystick with big red knob, jade and gold base, red button; (3) retro ivory and jade gold gamepad controller, golden d-pad, red buttons; (4) gold trophy cup with red emerald gem. \nRow 3 left to right: (1) plump gold five point star; (2) gold pagoda house with green jade roof; (3) a red topped ivory calendar with big green checkmark; (4) simple cream round-headed user profile avatar bust in jade green mandarin jacket with gold clasp.\nRow 4 left to right: (1) front-facing round ornate gold and red lucky prize wheel with green accents; (2) red and golden treasure chest overflowing with shiny gold coins; (3) luxurious red gift box with oversized shiny golden bow and ribbon; (4) golden megaphone with red interior, jade handle.\nIMPORTANT true transparent background, 16 icons, aligned to grid, equally sized and weighted, no extra decoration."
+    },
+    {
+      "name": "月夜山水背景",
+      "files": [
+        "public/assets/twgolife/moon-valley.webp"
+      ],
+      "sourceSize": [
+        1672,
+        941
+      ],
+      "prompt": "Use case: stylized-concept. Ultra-wide 16:9 landscape full-bleed WALLPAPER for a premium jade green Taiwanese game lobby website. Exquisite elegant Chinese fantasy landscape at midnight. Nearly monochrome dark petroleum teal, deep pine green, malachite ink jade and deep navy blacks, with a few restrained antique gold highlights. BEAUTIFUL misty layered mountains, steep peaks like a Chinese ink scroll, peaceful sea of clouds, waterfalls, a graceful gnarled pine tree bending into frame from upper left corner, subtle fine detailed silhouettes, many depth layers. A small pale luminous full moon with a haze halo located on the far LEFT at 14% from left and 27% from top, behind soft streaking clouds. At the FAR RIGHT edge near 75% down, a gorgeous traditional temple pavilion perched on a rock with upturned tiles, a few tiny glints of amber golden lit windows, waterfalls and mist below. A scattering of very few golden floating firefly motes across the scene. Mood magical serene moody, high quality fantasy matte painting, atmospheric lighting, a fine gold brush contour catching occasional edges of pine and mountain. The central vertical 45% of the canvas will be hidden behind the site so put ONLY atmospheric dark negative space in the center. Upper right is muted empty dark sky. Keep the image DARK subdued background, no bright areas other than moon and flecks. No typography, no people, no dragon, no UI, no lettering, no borders, no logos, no watermark."
+    }
+  ]
+}

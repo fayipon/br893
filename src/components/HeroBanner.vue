@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref, useId, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, shallowRef, useId, watch } from 'vue'
 import JitoDepositBanner from './JitoDepositBanner.vue'
 
 const props = defineProps({
@@ -19,7 +19,8 @@ const frameStyle = layer => {
   }
   return style
 }
-const layered = computed(() => props.type === 'layered' && props.banner.backgroundImage && props.banner.lettering?.length)
+const failedBanner = shallowRef(null)
+const layered = computed(() => props.type === 'layered' && props.banner !== failedBanner.value && props.banner.backgroundImage && props.banner.lettering?.length)
 const source = computed(() => asset(layered.value ? props.banner.backgroundImage : props.banner.image))
 const element = ref(null)
 const visible = ref(false)
@@ -64,12 +65,12 @@ onUnmounted(() => observer?.disconnect())
         </filter>
       </defs>
     </svg>
-    <img :key="source" class="hero-background" :src="source" alt="" width="1983" height="793" :loading="loading" :fetchpriority="priority" @load="backgroundReady = true" />
+    <img :key="source" class="hero-background" :src="source" alt="" width="1983" height="793" :loading="loading" :fetchpriority="priority" @load="backgroundReady = true" @error="failedBanner = banner" />
     <div v-if="layered" class="hero-lettering" :class="{ 'is-ready': ready }" aria-hidden="true">
       <div v-for="layer in banner.lettering" :key="layer.image" class="hero-lettering-layer" :class="`hero-lettering-${layer.id}`" :style="{ transformOrigin: layer.origin }">
         <div class="hero-lettering-artwork" :style="frameStyle(layer)">
-          <img :src="asset(layer.image)" :style="banner.variant === 'vip' && layer.id === 'amount' ? { filter: `url(#${outlineId})` } : undefined" alt="" width="1983" height="793" :loading="loading" @load="loadedLayers++" />
-          <span v-if="layer.id === 'amount'" class="hero-lettering-shine" :style="{ maskImage: `url('${asset(layer.image)}')`, WebkitMaskImage: `url('${asset(layer.image)}')` }" />
+          <img :src="asset(layer.image)" :style="banner.variant === 'vip' && layer.id === 'amount' ? { filter: `url(#${outlineId})` } : undefined" alt="" width="1983" height="793" :loading="loading" @load="loadedLayers++" @error="failedBanner = banner" />
+          <span v-if="layer.shine || layer.id === 'amount'" class="hero-lettering-shine" :style="{ maskImage: `url('${asset(layer.image)}')`, WebkitMaskImage: `url('${asset(layer.image)}')` }" />
         </div>
       </div>
     </div>

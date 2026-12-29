@@ -1,0 +1,239 @@
+{
+  "site": "TwGolife",
+  "tool": "image_gen (built-in)",
+  "reference": "https://atg-games.com/zh-tw/games/slot/storm-of-seth",
+  "format": "WebP",
+  "canvas": [
+    1152,
+    512
+  ],
+  "frames": "src/data/twgolifeBanners.js",
+  "assets": [
+    {
+      "name": "戰神賽特初版背景（新版取左側夜景）、每日登入領 10 元背景",
+      "files": [
+        "public/assets/twgolife/seth-backdrop.webp",
+        "public/assets/twgolife/daily-login-backdrop.webp"
+      ],
+      "sourceSize": [
+        1330,
+        1182
+      ],
+      "crops": [
+        [
+          8,
+          0,
+          1260,
+          560
+        ],
+        [
+          16,
+          598,
+          1296,
+          576
+        ]
+      ],
+      "prompt": "Use case: ads-marketing. Production BACKGROUND ATLAS for two premium mobile game advertising banners. Output one almost square landscape image, aspect ratio 9:8, 1536 x 1360, made of exactly TWO equal-height super-wide horizontal panoramas one above the other, cut at 50% height. Each scene aspect ratio 2.25:1. No border, no margins, full bleed. Ultra high-end polished glossy game key art, saturated jewel tones, beautiful cinematic contrast, crisp, professional art direction and bold graphic silhouettes. ABSOLUTELY NO TEXT or UI of any kind in either panel. Both panels require dark, spacious negative space on the LEFT 52% for adding the advertising headline later; full scenic continuity but nothing busy over that left background. All main subjects confined to the RIGHT HALF. Both panoramas occupy whole width.\nTOP HALF, storm of the Egyptian gods. A striking original interpretation of ancient Egyptian mythology. Dramatic close up on the RIGHT of a stern powerful handsome dark bronze-skinned adult Egyptian male warrior deity with radiant electric blue eyes, strong jaw, short dark goatee, extravagant angular ancient Egyptian royal headdress of gleaming gold, black and cobalt lapis, golden wing shapes and a large glowing sapphire sun disk crown, lavish matching broad golden shoulder armor and pectoral collar. Face in three-quarter view facing toward the viewer and left. His head fills most of the panel height, eyes at x=76% y=40% of the top banner. His outstretched muscular hand in foreground holding a sphere of magical luminous cyan spirit fire and white lightning near x=60%, y=70% of top panel. Deep amethyst and ultramarine storm clouds with magical blue lightning behind him, orange gold sunlight edges on his armor, dramatic desert landscape with distant dark silhouetted pyramids and temple obelisks low at lower left, hints of sand and gold sparks at very bottom. Left half is moody and shadowed violet atmosphere. No text, no inscription, no logo. \nBOTTOM HALF entirely different scene, daily gift celebration. Luxury stylized 3D advertising illustration. On the RIGHT a massive red silk gift box, thick shiny polished gold ribbon, lid with oversized lush gold bow flying off toward the top right, brilliant golden light bursting out, spilling lots of spectacular embossed shiny gold coins and a few red gems in mid-air, some large out-of-focus gold coins at the edges. A prominent cute thick red-and-white desk calendar icon with two gold rings and a single large embossed jade green check mark, tipping playfully forward just emerging from the center of the box. No letters or numerals on it. Pile of golden treasure at base, bright rays, confetti trails and curving gold ribbon along bottom. Background is deep festive crimson to raspberry luxe satin folds, a hint of dark red tone-on-tone Chinese auspicious cloud shapes, extremely bright warm highlights concentrated on right. Keep left half clear, deep rich ruby red with subtle detail. \nNo text, numbers, graphic type, game logos, watermarks, UI elements or buttons. Precisely two panels, full-bleed, NO separator line."
+    },
+    {
+      "name": "透明字稿、金幣及紅寶石",
+      "files": [
+        "public/assets/twgolife/seth-title.webp",
+        "public/assets/twgolife/daily-login-title.webp",
+        "public/assets/twgolife/daily-login-amount.webp",
+        "public/assets/twgolife/daily-coin.webp",
+        "public/assets/twgolife/daily-ruby.webp"
+      ],
+      "sourceSize": [
+        1086,
+        1448
+      ],
+      "crops": [
+        [
+          0,
+          0,
+          1086,
+          524
+        ],
+        [
+          0,
+          533,
+          1086,
+          291
+        ],
+        [
+          32,
+          826,
+          994,
+          413
+        ],
+        [
+          80,
+          1240,
+          225,
+          208
+        ],
+        [
+          414,
+          1244,
+          260,
+          204
+        ]
+      ],
+      "prompt": "Use case: ads-marketing. High-resolution portrait transparent lettering SPRITE SHEET for premium Taiwanese mobile advertising. True transparent background. Four isolated rows, each a single SEPARATE layer, aligned center, large generous TRANSPARENT horizontal gutters between rows, no overlap, entire artwork fully inside image, no backdrop or square plaques. Expert hand designed Traditional Chinese title typography. This asset must be easily readable at phone scale, focus on letterforms. \nROW ONE, upper 31 percent of canvas: dramatic embossed ancient Egyptian fantasy title reading EXACTLY \"戰神賽特\" from left to right, four Chinese characters, one line. Use traditional forms 戰 神 賽 特, NOT simplified. Huge heavy stylized sharp powerful Chinese display serif, polished brilliant warm champagne gold 3D bevel faces, white highlights, dark bronze and sapphire outlines and deep midnight blue extruded drop edge. Elegant angular Egyptian decoration: a small winged golden scarab with electric blue sapphire jewel centered immediately above the lettering and two gold lapis Egyptian falcon wings spreading along the upper edge, a thin ornamental gold underline with a little blue gem under the lettering. The big gleaming letters dominate the art. No other text or letters.\nROW TWO, in 39% to 54% of canvas: a SINGLE LINE of five bold Traditional Chinese characters EXACTLY \"每日登入領\" (每 日 登 入 領). Very bold joyful slightly italic block lettering with creamy white reflective 3D faces, thick shiny gold edge and deep crimson bottom extrusion. Perfectly legible. No extra words, no decoration.\nROW THREE in 60%-82% of canvas: giant shiny realistic dimensional golden lettering EXACTLY \"10元\". Bold dynamic italic wide numerals 10 and the character 元 to the right in a slightly smaller size. Warm yellow liquid metal faces, polished beveled edges, white highlight reflections, bright glints and dark red lower extrusion. Only 10元, absolutely no currency symbol or comma. \nROW FOUR at the very bottom, below 88% of canvas, three SEPARATE small objects, spaced far apart, no letters: single shiny gold coin angled 3/4, single faceted red ruby, single faceted blue sapphire.\nTrue transparent alpha everywhere else; no rectangles, no other text, no watermark, no background, each row needs clear space around it for cutting out. High fidelity elegant polished CG 3D, bold and highly legible."
+    },
+    {
+      "name": "戰神賽特 · 女僕吉娃娃",
+      "motionReference": "https://www.threads.com/share/F2_tcXJDf",
+      "files": [
+        "public/assets/twgolife/seth-maid.webp",
+        "public/assets/twgolife/seth-backdrop.webp",
+        "public/assets/twgolife/seth.webp"
+      ],
+      "sheets": [
+        {
+          "name": "摸頭、露牙",
+          "prompt": "Use case: photoreal cinematic animation sprite atlas. OUTPUT A SINGLE 5:4 HORIZONTAL IMAGE. It is a perfectly regular contact sheet of EXACTLY NINE full bleed stills, THREE COLUMNS BY THREE ROWS, identical rectangles 5:4 each, no gaps or borders, no margins, no numbers, no text. Grid cuts at exactly one third and two thirds in both directions. Nine consecutive animation keyframes for the SAME locked front-on camera take in a charming, cinematic live action pet comedy. Absolutely photorealistic, beautifully lit, crisp, with finely detailed silky short fur, polished glossy dark eyes, radiant warm sunlight outlining the ears. It must look like adjacent frames from a real film with consistent framing, wardrobe, animal and background, not variations of the breed. No camera motion or zoom.\nEvery tile features ONE real tiny cream Chihuahua in a black and white frilly French maid outfit, front facing, centered, close head-and-chest portrait, the top of its upright ears just inside frame, its face fills 55 percent of tile width, looking slightly upwards. Very round pale cream apple head with pale biscuit tan cap, oversized triangular upright ears with pink inside, very expressive dark round glossy eyes, tiny short white cream muzzle with a small liver brown pink nose. No dark mask, no spots. A dainty BLACK lace headband and visible black satin bow sitting exactly between the ears, white lace ruffle bib and white bow at neck, black puff sleeves. The same pretty dog café behind it in every frame: dreamy blurred dusky purple on the left, pink peach and amber sunlit café on the right with a few large warm round buttery bokeh lights. Glamorous blue violet rim light from frame left, golden fur edges from right. Front well lit. Its chest stays exactly registered, down to the bottom edge. No other people except one visitor's hand as described below.\nSequence read left-to-right then top-to-bottom:\nROW 1: (1) adorable cheerful little pretend service smile with pink tongue peeking slightly out, ears up, no hand. (2) same smile and ears, one adult woman's hand with a periwinkle blue ribbed sweater cuff just starting to reach in from the UPPER RIGHT, palm down. (3) the slim fingers now reaching leftwards hovering right above the black head bow, dog still smiling.\nROW 2: (4) hand gently touches black bow between ears, dog closes eyes with same happy smile. (5) hand pats the head, ears fold sideways, eyes squeezed shut, smile fading. (6) hand still on top of head, ears flattened sideways, eyes slit open into a comically annoyed squint with mouth NOW CLOSED.\nROW 3: (7) same hand still resting over the bow, dog's muzzle wrinkles, eyes squinting up at the hand, upper lip lifting, showing just the tips of its little white teeth. (8) hand lifts off by an inch, both ears pinned back, chin tilted up, furious funny little snarl now baring a neat row of tiny sharp white teeth, eyes glaring up. (9) hand hovering just above the black bow, now the Chihuahua is glaring up with an extremely comical grumpy snarl, wrinkled nose, upper lip pulled right up and full row of tiny incisors and canines bared, almost ready to nip. Very funny attitude. Realistic anatomy. No injury, no contact with teeth. Do not cover the eyes with the hand. No writing, no collars with text, no cartoon effects, no captions. Exactly 3x3 frames touching edge to edge."
+        },
+        {
+          "name": "空咬、回瞪、微笑",
+          "references": [
+            0
+          ],
+          "prompt": "Use case: photoreal cinematic animation sprites. Make the NEXT nine frames after this contact sheet. Keep the EXACT same front camera, lighting, scale, matching clothing, background and identity as input. Same 5:4 horizontal image with exactly THREE BY THREE grid of equal 5:4 rectangular full-bleed stills with no gaps, no borders and no text. All nine frames are NEW poses, STARTING from what happens ONE beat after the bottom right snarl in the input. Maintain the continuity. This is a very funny slow-motion little ATTEMPT TO NIP THE AIR, one rapid jump slightly up and to the RIGHT, real Chihuahua snapping, the hand recoils unscathed, then a slow recovery and back to the sweet innocent fake smile. The single dog in every image must still be the very same adorable photoreal tiny cream short haired Chihuahua with a black lace headband and small black satin bow between its pink ears, dark glossy eyes, little pinkish brown nose, black puff sleeves, a white lace ruffle maid apron and a white bow on the neck. It is extremely important that the size of its head, costume and blurred café are exactly the same, with the body still rooted centered in the same place. Animate its HEAD not its body.\nREAD EACH ROW LEFT TO RIGHT:\nTop row: 1. START from the last panel of the reference, same tiny teeth bared with ears flat, the ONE woman's blue sweater hand still hovering just above its head. The dog turns slightly towards the upper right hand and begins to open jaws mid snarl. 2. Dog shoots snout UP AND TO THE RIGHT slightly, mouth now WIDE OPEN about to snap at the empty air below the retreating hand, bared little teeth, pink tongue in open mouth, same black bow and ears still visible, chin raised suddenly. The woman's hand is pulling sharply back, just its fingertips in upper right corner. 3. Even further turned towards the upper right, head up and extended, mouth only half open, about to shut, hand now completely gone.\nMiddle row: NO HAND from now on. 4. Jaw SNAPS CLOSED on thin air while snout is still lifted and pointed to the upper right, black bow still visible. 5. Lowers its head grumpily glaring with lip curled to show just one tiny fang, turned three quarters to the right. 6. Face turned back to face the camera, ears still folded, giving angry narrowed eyes backwards side-eye at the viewer, one little tooth peeks out.\nBottom row: NO HAND. 7. Facing forward again dramatically unimpressed, grumpy closed mouth and narrow eyes, ears half way up. 8. Face forward, upright ears, blinking with closed eyes and neutral closed mouth. 9. Facing forward, ears up, big round open eyes with a cute innocent tiny smile, pink tongue just starting to peek out (this transitions into the first frame of the reference). \nNo human face, no extra figures, no bite contact, no harm, no injury. Make this look like nine consecutive frames in one locked shot of a live-action pet comedy, with the same warm golden rim light, violet and apricot café background. Do not replicate the original first row, these are the frames AFTER the original contact sheet. Exactly THREE COLUMNS THREE ROWS, regimented grid, no letters, no text, no frame numbers."
+        },
+        {
+          "name": "中間動作",
+          "references": [
+            0,
+            1
+          ],
+          "prompt": "Production in-between animation frames for a photorealistic pet comedy. Use both attached 3x3 sheets as reference for consistency. Create a NEW 3x3 grid of nine additional in-between frames of this SAME live-action chihuahua in between those existing poses. EXACTLY THREE EQUAL COLUMNS AND THREE EQUAL ROWS touching edge-to-edge on a landscape 5:4 canvas. Preserve the input's exact camera, scale, crop, actor, lighting, violet/peach café bokeh background, black headband bow and frilly maid outfit. Same pale apple head and dachshund-brown nose, dark glossy eyes. The body and white bow at the throat are in identical positions in every frame. Same front-facing camera at exactly the same distance and same perspective as reference. Carefully draw these exact nine missing motion poses ONLY, in reading order, with no text or lines. \nROW ONE, the missing steps in the hand's approach over a still smiling puppy, tongue out, ears full upright. The visitor's slim fingers are pointed LEFT from the upper right, a periwinkle sweater cuff:\n1. Fingers just above the right ear, fingertips hovering at 72% tile width above the right ear. Hand hides the tip of that ear. Dog smiling with tongue out, eyes wide open.\n2. Hand reaching further left. Fingers hovering just above the right side of the black bow. Fingertips at center of frame, just barely touching the bow. Dog smiles with tongue out, eyes half-open in anticipation.\n3. Hand flat on the ribbon. Eyes closing in delight, tongue out. Both ears still up.\nROW TWO, more in-betweens:\n4. Hand still flat on the head. Dog's eyes closed, its two ears now half-way tilting outwards to the sides, mouth just starting to close, a tiny bit of tongue still peeking out.\n5. Hand still firmly resting on top of head. Dog's ears have folded flat out sideways. Eyes half shut rolling UP to look at the hand with an upper lip starting to curl in irritation. Mouth corners turned down, almost no teeth visible. \n6. NO longer being touched. Snarling, a fierce funny wrinkled nose, chin up. Head lifting up and turning to the upper right toward the withdrawing woman's hand with fingers still partly visible on the top right. Its little dog mouth is HALF-OPEN with visible teeth, half way between the first two panels of reference 2, preparing for an air snap. \nROW THREE. NO HAND. Recovery after snap:\n7. Head turned up and towards the right, mouth open halfway in mid-snap, in between the wide open and nearly closed mouth in panels 2 and 3 of reference 2. \n8. Mouth SHUT. Now moving its head down towards camera while looking to the right and slightly up. Ears pinned back. Sneering, in between panel 4 and panel 5 of reference 2.\n9. Facing forward again, eyes squeezed shut and mouth fully shut, grumpy frown, ears half way up, 45 degrees, in between panels 7 and 8 of reference 2.\nAll details must feel like stop motion photography with absolutely identical physical dog and lighting across 9 frames. No other dogs, no people's faces, no injury, no typography or logos. Exactly THREE rows THREE columns."
+        }
+      ],
+      "sourceSize": [
+        1402,
+        1122
+      ],
+      "grid": [
+        3,
+        3
+      ],
+      "crop": "每格以四捨五入的欄起點向右 4 px、列起點向下 3 px，裁切 460 × 368 px。",
+      "sprite": {
+        "frameSize": [
+          375,
+          300
+        ],
+        "columns": 1,
+        "order": [
+          0,
+          1,
+          18,
+          2,
+          19,
+          20,
+          3,
+          21,
+          4,
+          5,
+          22,
+          6,
+          7,
+          8,
+          9,
+          23,
+          10,
+          24,
+          11,
+          12,
+          25,
+          13,
+          14,
+          15,
+          26,
+          16,
+          17
+        ],
+        "indexing": "依圖稿順序由 0 起算，每張圖稿從左到右、從上到下共九格。",
+        "durationMs": 4000,
+        "keyframes": "src/components/TwGolifeHero.vue"
+      },
+      "composition": "第一版背景左側 490 × 512 的金字塔夜景延展到 630 × 512。右側 640 × 512 為咖啡廳，左邊緣漸層銜接。動畫底圖用第一張圖稿第 1 格，靜態合成用第 9 格加上原標題。"
+    },
+    {
+      "name": "靜態合成",
+      "files": [
+        "public/assets/twgolife/seth.webp",
+        "public/assets/twgolife/daily-login.webp"
+      ]
+    },
+    {
+      "name": "註冊送 1000 點 · 女僕吉娃娃側臉露牙",
+      "method": "PIL 合成",
+      "sources": [
+        "Codex image_gen exec-3b5551a9-dace-47f9-8aba-ea004430c4ea.png（3×3 影格的第 4–8 格）",
+        "Codex image_gen exec-73b03af5-5756-49fd-8eac-5e912dee7176.png（字稿，「注」改繪為「註」）",
+        "public/assets/twgolife/daily-coin.webp"
+      ],
+      "files": [
+        "public/assets/twgolife/register.webp",
+        "public/assets/twgolife/register-backdrop.webp",
+        "public/assets/twgolife/register-maid.webp",
+        "public/assets/twgolife/register-title.webp",
+        "public/assets/twgolife/register-amount.webp",
+        "public/assets/twgolife/register-tag.webp"
+      ]
+    },
+    {
+      "name": "西八狗 LOGO",
+      "method": "PIL 去背合成徽章；字樣由 Noto Sans TC Black 轉外框",
+      "files": [
+        "public/assets/twgolife/xibagou-logo.svg",
+        "public/assets/twgolife/xibagou.webp"
+      ],
+      "sources": [
+        "public/assets/twgolife/seth-maid.webp（影格 21）"
+      ]
+    },
+    {
+      "name": "每日登入送 1000 點 · 男主人與女店長",
+      "method": "PIL／OpenCV 去背合成",
+      "sources": [
+        "Threads 短片（作者 okla1030）約 56.2 秒（男主人，左右翻轉）與 26.25 秒（女店長）的畫面去背；Banner 左下標示素材來源，公開前需取得授權",
+        "daily-login-title.webp 的「每日登入」與 register-title.webp 的「送」",
+        "register-amount.webp",
+        "daily-coin.webp、daily-ruby.webp"
+      ],
+      "files": [
+        "public/assets/twgolife/daily.webp",
+        "public/assets/twgolife/daily-backdrop.webp",
+        "public/assets/twgolife/daily-owner.webp",
+        "public/assets/twgolife/daily-manager.webp",
+        "public/assets/twgolife/daily-title.webp",
+        "public/assets/twgolife/daily-amount.webp",
+        "public/assets/twgolife/daily-credit.webp"
+      ]
+    },
+    {
+      "name": "邀請好友贈 1000 點 · 博美三人組",
+      "method": "PIL／OpenCV 去背合成；字樣為 Noto Sans TC Black",
+      "sources": [
+        "Threads 短片（作者 okla1030）約 39.1 秒（白）、38.25 秒（灰）、43.9–44.7 秒（橘，甩頭 9 格）的畫面去背；Banner 左下標示素材來源，公開前需取得授權",
+        "daily-amount.webp、daily-credit.webp、daily-coin.webp"
+      ],
+      "files": [
+        "public/assets/twgolife/invite.webp",
+        "public/assets/twgolife/invite-backdrop.webp",
+        "public/assets/twgolife/invite-white.webp",
+        "public/assets/twgolife/invite-orange.webp",
+        "public/assets/twgolife/invite-gray.webp",
+        "public/assets/twgolife/invite-headline.webp",
+        "public/assets/twgolife/invite-say-white.webp",
+        "public/assets/twgolife/invite-say-orange.webp",
+        "public/assets/twgolife/invite-say-gray.webp",
+        "public/assets/twgolife/invite-spit.webp"
+      ]
+    }
+  ]
+}

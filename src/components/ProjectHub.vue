@@ -39,12 +39,12 @@ const projects = [
     links: [{ label: '尺寸預覽', href: `${baseUrl}?page=pinoyplay&preview=1`, ariaLabel: 'PinoyPlay 尺寸預覽' }],
   },
   {
-    id: 'twgolife', number: '04', name: 'TwGolife', category: 'WEBSITE',
-    description: '探索遊戲分類、單一遊戲頁與註冊登入流程。',
+    id: 'twgolife', number: '04', name: '西八狗', category: 'WEBSITE',
+    description: '探索翡翠綠與金色的遊戲大廳、試玩與收藏功能。',
     detail: 'Web & Mobile',
     buttons: [
-      { label: '尺寸預覽', href: `${baseUrl}?page=twgolife&preview=1`, ariaLabel: 'TwGolife 尺寸預覽', icon: 'search' },
-      { label: '演示站', href: `${baseUrl}?page=twgolife`, ariaLabel: 'TwGolife 演示站', icon: 'arrow', primary: true },
+      { label: '尺寸預覽', href: `${baseUrl}?page=twgolife&preview=1`, ariaLabel: '西八狗 尺寸預覽', icon: 'search' },
+      { label: '演示站', href: `${baseUrl}?page=twgolife`, ariaLabel: '西八狗 演示站', icon: 'arrow', primary: true },
     ],
   },
 ]
@@ -100,8 +100,11 @@ const projects = [
                 </div>
                 <div v-else-if="project.id === 'twgolife'" class="site-preview twgolife-preview">
                   <div class="site-preview-bar"><span /><span /><span /><small>twgolife / lobby</small></div>
-                  <div class="site-preview-header"><b>Tw<i>Golife</i></b><span>登入</span><strong>註冊</strong></div>
-                  <div class="twgolife-preview-games"><img v-for="game in golifeData.games.slice(0, 8)" :key="game.id" :src="asset(game.image)" alt="" /></div>
+                  <div class="site-preview-header"><img :src="asset('assets/twgolife/xibagou-logo.svg')" alt="" /><span>登入</span><strong>註冊</strong></div>
+                  <div class="site-preview-body">
+                    <img class="site-preview-hero" :src="asset('assets/twgolife/register.webp')" alt="" />
+                    <div class="site-preview-promos"><img v-for="game in golifeData.games.slice(0, 3)" :key="game.id" :src="asset(game.image)" alt="" /></div>
+                  </div>
                 </div>
               </div>
               <div class="project-copy">
@@ -189,21 +192,19 @@ const projects = [
 .pinoy-preview-banner { width: 100%; border-radius: 7px; }
 .pinoy-preview-games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 9px; }
 .pinoy-preview-games img { width: 100%; border-radius: 6px; }
-.project-card--twgolife { background: #35120f; border-color: rgb(255 211 92 / 26%); }
-.project-card--twgolife:focus-within { border-color: #ffd35c; }
-.project-card--twgolife .project-artwork { background: radial-gradient(ellipse at 50% 100%, #f0a51c, #ffefa0 85%); border-color: rgb(255 211 92 / 20%); }
-.project-card--twgolife .project-number { color: #6a2b0f; }
-.twgolife-preview { border-color: #c98a2b; background: #fffaf0; transform: rotate(2deg); }
-.twgolife-preview .site-preview-bar { background: #f8e6bd; }
-.twgolife-preview .site-preview-bar > span { background: #c98a2b; }
-.twgolife-preview .site-preview-bar small { color: #6a3413; }
-.twgolife-preview .site-preview-header { background: #8f1d1d; color: #fff; }
-.twgolife-preview .site-preview-header b { margin-right: auto; font: 700 15px/1 'Baloo 2', Arial, sans-serif; }
-.twgolife-preview .site-preview-header b i { color: #ffd35c; font-style: normal; }
-.twgolife-preview .site-preview-header > span { color: #7b2914; background: #fff; }
-.twgolife-preview .site-preview-header > strong { color: #4a1808; background: #ffc933; }
-.twgolife-preview-games { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding: 11px 12px 14px; }
-.twgolife-preview-games img { display: block; width: 100%; }
+.project-card--twgolife { background: #082824; border-color: #a9d7b638; }
+.project-card--twgolife:focus-within { border-color: #ffdf92; }
+.project-card--twgolife .project-artwork { background: url('/assets/twgolife/moon-valley.webp') center / cover; border-color: #e8c77d38; }
+.project-card--twgolife .project-number { color: #ffdf92; }
+.twgolife-preview { border-color: #aa925c; background: #0d3d34; transform: rotate(2deg); }
+.twgolife-preview .site-preview-bar { background: #051c18; }
+.twgolife-preview .site-preview-bar > span { background: #508b75; }
+.twgolife-preview .site-preview-bar small { color: #9dc0b7; }
+.twgolife-preview .site-preview-header { background: #072824; color: #fff8df; }
+.twgolife-preview .site-preview-header img { width: auto; height: 34px; }
+.twgolife-preview .site-preview-header > span { color: #ffdf92; background: #205247; }
+.twgolife-preview .site-preview-header > strong { color: #40260c; background: linear-gradient(#fff3bf, #dfac58); }
+.twgolife-preview .site-preview-hero { aspect-ratio: 2.25; }
 .project-links { display: flex; align-items: center; gap: 14px; }
 .project-copy { padding: 25px 26px 24px; }
 .project-title-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -225,14 +226,14 @@ const projects = [
 .project-card--pinoyplay .project-button--primary { border-color: #ff536b; color: #fff; background: #e71e3d; }
 .project-card--pinoyplay .project-status, .project-card--pinoyplay .project-copy > p { color: #bdcce5; }
 .project-card--pinoyplay .project-status i { background: #ff536b; }
-.project-card--twgolife .project-button { border-color: #a9642c; color: #ffe3a0; background: #571d17; }
-.project-card--twgolife .project-button--primary { border-color: #ffdf85; color: #4a1808; background: #ffc933; }
-.project-card--twgolife .project-status, .project-card--twgolife .project-copy > p { color: #e8c9a6; }
-.project-card--twgolife .project-status i { background: #ffd35c; }
+.project-card--twgolife .project-button { border-color: #bca67385; color: #ffdf92; background: #16473d; }
+.project-card--twgolife .project-button--primary { border-color: #ffdf93; color: #40260c; background: linear-gradient(#fff3bf, #dfac58); }
+.project-card--twgolife .project-status, .project-card--twgolife .project-copy > p { color: #c2dcd3; }
+.project-card--twgolife .project-status i { background: #ffdf92; }
 .project-footer { min-height: 49px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 26px; border-top: 1px solid rgb(212 182 235 / 10%); color: var(--hub-muted); font-size: 10px; letter-spacing: .25px; }
 .project-footer a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; color: #d3bddf; text-decoration: none; font-size: 11px; }
 .project-card--ipa .project-footer { border-color: rgb(232 199 125 / 16%); color: #b39b87; }
-.project-card--twgolife .project-footer { border-color: rgb(255 211 92 / 18%); color: #d9b48e; }
+.project-card--twgolife .project-footer { border-color: #b5dcb033; color: #9dc0b7; }
 .project-card--ipa .project-footer a { color: #e8c77d; }
 .project-card--pinoyplay .project-footer { border-color: rgb(169 190 226 / 22%); color: #bdcce5; }
 .hub-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; border-top: 1px solid rgb(219 197 240 / 10%); color: var(--hub-muted); font-size: 10px; letter-spacing: .3px; }

@@ -2,14 +2,14 @@
 import { useId } from 'vue'
 import { useGameBrightness } from '../gameBrightness'
 
-defineProps({ compact: Boolean })
+defineProps({ compact: Boolean, label: { type: String, default: 'Game brightness' } })
 const { gameBrightness, setGameBrightness } = useGameBrightness()
 const sliderId = useId()
 </script>
 
 <template>
   <div class="game-brightness-control" :class="{ compact }">
-    <div class="game-brightness-heading"><label :for="sliderId">Game brightness</label><output :for="sliderId">{{ gameBrightness }}%</output></div>
+    <div class="game-brightness-heading"><label :for="sliderId">{{ label }}</label><output :for="sliderId">{{ gameBrightness }}%</output></div>
     <input :id="sliderId" class="game-brightness-slider" type="range" min="0" max="100" step="1" :value="gameBrightness" :aria-valuetext="`${gameBrightness}%`" :style="{ '--slider-fill': `${gameBrightness}%` }" @input="setGameBrightness($event.target.valueAsNumber)" />
     <div class="game-brightness-limits" aria-hidden="true"><span>0%</span><span>100%</span></div>
   </div>

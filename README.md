@@ -2,7 +2,13 @@
 
 根目錄為卡片式專案入口，提供 **BR893**、**Jito**、**PinoyPlay** 與 **TwGolife** 四張卡片，前三張有 **Design**、**演示站** 兩個並排按鈕，進入各自的本地設計展示與靜態首頁。Jito 與 PinoyPlay 卡片頁尾另提供尺寸預覽。桌面並排、手機單欄，卡片內容集中在 `src/components/ProjectHub.vue` 的 `projects` 清單。BR893 與 Jito 共用 `DesignPage.vue`；PinoyPlay 使用獨立的 `PinoyDesignPage.vue`，Back to site 返回所屬演示站。
 
-TwGolife（`?page=twgolife`）依 golifu.com 的註冊、登入、遊戲列表與單一遊戲四組接口製作。接口路徑與欄位集中在 `src/twgolifeApi.js`；2026-12-29 擷取的 112 款遊戲、四個分類與最新遊戲存放在 `src/data/twgolife.json`，名稱依圖示文字整理。`&category=` 開啟分類，`&game=遊戲ID` 開啟單一遊戲頁，按下試玩後以 iframe 載入 golifu.com 的訪客遊戲頁。該站沒有開放 CORS，因此註冊與登入只在本機檢查欄位，不送出資料；真實帳號操作連往官方網站。
+TwGolife（`?page=twgolife`）的站名為「西八狗」，LOGO 為 `xibagou-logo.svg`（橫式，內嵌去背狗圖）與 `xibagou.webp`（分頁圖示），沿用 BR893 的 520px 置中版型與三欄遊戲牆，採用翡翠綠、香檳金和月夜山水背景。桌面右側與側邊選單可調整主視覺動態及遊戲圖片亮度，與其他站共用瀏覽器偏好。圖檔位於 `public/assets/twgolife/`，生成提示詞和圖檔對照收錄在 `design/twgolife-generation.json` 與 `design/twgolife-banners-generation.json`。
+
+首頁主視覺輪播「註冊送 1000 點，爽的掉出來」、「每日登入送 1000 點」與「邀請好友贈 1000 點」三張，點擊分別開啟本機註冊、登入示範與可複製的邀請連結，沒有實際發放點數。女僕吉娃娃側臉露牙共 5 格，按順序排在 `register-maid.webp`，由 `TwGolifeHero.vue` 控制 4.8 秒循環。圖層定位、金額回彈與掃光效果與 BR893 共用 `HeroBanner.vue`，位置定義於 `src/data/twgolifeBanners.js`，每 8 秒換一張。關閉主視覺動態或啟用減少動態效果時顯示靜態版，動畫圖層載入失敗時也會顯示完整靜態圖。
+
+首頁顯示熱門推薦、最新遊戲與四個分類。`&category=all` 顯示全部 112 款，亦可指定 `slots`、`fishing`、`table`、`arcade` 或 `saved`。搜尋支援名稱或完整 ID。幸運轉盤隨機推薦遊戲。每日簽到和收藏分別以 `twgolife.checkins`、`twgolife.favorites` 儲存在本機瀏覽器。
+
+TwGolife 依 golifu.com 的註冊、登入、遊戲列表與單一遊戲四組接口製作。接口路徑與欄位集中在 `src/twgolifeApi.js`。2026-12-29 擷取的遊戲資料存放在 `src/data/twgolife.json`，名稱依圖示文字整理。`&game=遊戲ID` 開啟單一遊戲頁，按下試玩後以 iframe 載入 golifu.com 的訪客遊戲頁。該站沒有開放 CORS，因此註冊與登入只在本機檢查欄位，不送出資料。真實帳號操作連往官方網站。
 
 PinoyPlay 參照 https://pinoy.go-meow.com/ 首頁：紅白藍品牌、520px 中央白色框體與淡陰影、捲動時固定頂部的 Header、六個活動快捷入口、九個廠商共 81 張遊戲卡片、底部導航與說明區。PinoyPlay 浮水印以同一背景連續鋪滿頁面與桌面兩側。第一張 Banner 使用已核准的 Slot Daily Rebate（最高 1.5% / ALL SLOT GAMES），第二張保留原站品牌主視覺。右側提供「專案入口」、Banner type switch、Game brightness；切換 Banner 模式控制人物與文字入場及標題掃光，亮度調整遊戲卡片，設定與其他站共用並持久保存。手機選單內也可調整這兩項設定。活動入口開啟本地規則彈窗；View all 提供廠商篩選與搜尋，帳號與遊戲僅有示意預覽，沒有帳號提交、金流或遊戲服務。所有圖片均為本地素材，來源記錄於 `design/pinoyplay-reference-catalog.json`，遊戲資料集中於 `src/data/pinoyplay.json`，樣式位於 `src/styles/pinoyplay.css`。Design 頁提供色票、字體、圖示、Banner 與遊戲亮度展示。
 
@@ -18,6 +24,8 @@ Jito 的 Web 留白使用 `KoiBackground.vue` 繪製五條不同大小的粒子�
 - `?page=br893`：BR893 紫色首頁。
 - `?page=ipa`：Jito 酒紅色首頁。
 - `?page=pinoyplay`：PinoyPlay 紅白藍靜態首頁。
+- `?page=twgolife`：TwGolife 繁中遊戲大廳。
+- `?page=twgolife&preview=1`：TwGolife 桌面與 390px、430px、320px 尺寸預覽。
 - `?page=design&site=pinoyplay`：PinoyPlay Design 展示頁。
 - `?page=pinoyplay&preview=1`：PinoyPlay Web／390px／430px／320px 尺寸預覽。
 - `?page=design`：BR893 Design 展示頁，Back to site 返回 BR893。

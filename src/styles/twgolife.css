@@ -1,87 +1,215 @@
-.twgolife-theme { background: #f0a51c; color-scheme: light; scrollbar-color: #c98a2b #f8e6bd; }
-.twgolife-theme body { min-width: 0; background: linear-gradient(#ffefa0, #f0a51c 900px); color: #43210b; font-family: Arial, 'Microsoft JhengHei', sans-serif; }
-.tg-shell { width: 100%; max-width: 860px; min-height: 100svh; margin: auto; display: flex; flex-direction: column; background: #fffaf0; box-shadow: 0 0 40px rgb(120 60 0 / 18%); }
-.tg-shell main { flex: 1; padding: 22px 24px 36px; }
-.tg-page :is(.tg-rail, .tg-tabs) { scrollbar-width: thin; scrollbar-color: #dfc18e transparent; }
-.tg-page a { color: inherit; text-decoration: none; }
-.tg-page :is(a, button, input, iframe):focus-visible { outline: 3px solid #1f6fd1; outline-offset: 2px; }
-.tg-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 66px; padding: 10px 24px; background: #8f1d1d; color: #fff; }
-.tg-header > div { display: flex; gap: 8px; }
-.tg-brand { display: flex; align-items: center; font: 700 25px/1 'Baloo 2', Arial, sans-serif; }
-.tg-brand b { color: #ffd35c; }
-.tg-brand span { display: grid; place-items: center; width: 34px; height: 34px; margin-right: 9px; border-radius: 10px; background: #ffd35c; color: #8f1d1d; font-size: 23px; }
-.tg-primary, .tg-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; white-space: nowrap; }
-.tg-primary { background: #ffc933; color: #4a1808; }
-.tg-secondary { border: 1px solid #c98a2b; background: #fff; color: #7b2914; }
-.tg-secondary:disabled { opacity: .65; cursor: default; }
-.tg-section + .tg-section { margin-top: 30px; }
-.tg-section h2 { margin: 0; font-size: 19px; }
-.tg-rail { display: flex; gap: 12px; margin-top: 12px; padding: 4px 4px 10px; overflow-x: auto; }
-.tg-rail .tg-game { flex: 0 0 116px; }
-.tg-game { min-width: 0; display: block; }
-.tg-game img { display: block; width: 100%; height: auto; }
-.tg-game span { display: block; margin-top: 6px; overflow: hidden; font-size: 13px; line-height: 1.4; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
-.tg-list-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.tg-search { display: flex; align-items: center; gap: 8px; width: min(100%, 230px); min-height: 42px; padding: 0 12px; border: 1px solid #dfc18e; border-radius: 10px; background: #fff; color: #7a5a36; }
-.tg-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: none; color: #43210b; font-size: 16px; }
-.tg-search:focus-within { outline: 3px solid #1f6fd1; }
-.tg-page ::placeholder { color: #80684c; opacity: 1; }
-.tg-tabs { display: flex; gap: 8px; margin: 14px 0 18px; padding: 3px; overflow-x: auto; }
-.tg-tabs button { flex: 1 0 auto; min-height: 44px; padding: 8px 14px; border-radius: 10px; background: #f8e6bd; color: #6a3413; font-size: 14px; font-weight: 700; }
-.tg-tabs button[aria-pressed='true'] { background: #8f1d1d; color: #fff; }
-.tg-tabs small { margin-left: 6px; font-size: 12px; font-weight: 400; }
-.tg-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 14px; }
-.tg-section > h2 + .tg-grid { margin-top: 14px; }
-.tg-empty { padding: 48px 16px; text-align: center; line-height: 1.8; }
-.tg-empty button { margin-top: 14px; }
-.tg-back { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; font-size: 14px; }
-.tg-game-head { display: flex; align-items: center; gap: 18px; margin: 8px 0 18px; }
-.tg-game-head img { width: 96px; height: 96px; }
-.tg-game-head h1 { margin: 5px 0; font-size: 25px; line-height: 1.3; }
-.tg-game-head :is(small, p) { color: #7a5634; font-size: 13px; }
-.tg-player { display: grid; place-items: center; height: min(76svh, 760px); overflow: hidden; border-radius: 14px; background: #2b0d0a; }
-.tg-player iframe { width: 100%; height: 100%; border: 0; background: #000; }
-.tg-player-note { margin: 10px 0 30px; font-size: 13px; color: #7a5634; }
-.tg-player-note a, .tg-official a { margin-left: 8px; color: #8f1d1d; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.tg-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 24px; border-top: 1px solid #ecd7ab; color: #7a5634; font-size: 12px; }
-.tg-footer a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; font-weight: 700; }
-.tg-dialog { width: min(420px, calc(100% - 28px)); max-height: calc(100dvh - 28px); margin: auto; padding: 0; overflow: auto; border: 0; border-radius: 18px; background: #fffaf0; color: #43210b; }
-.tg-dialog::backdrop { background: rgb(43 13 10 / 72%); }
-.tg-dialog-body { padding: 18px 22px 22px; }
-.tg-close { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 -8px 4px auto; }
-.tg-segment { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 12px; background: #f8e6bd; }
-.tg-segment button { min-height: 42px; border-radius: 9px; font-size: 15px; font-weight: 700; }
-.tg-segment button[aria-pressed='true'] { background: #8f1d1d; color: #fff; }
-.tg-notice { margin: 14px 0; padding: 11px 13px; border-radius: 10px; background: #fff0c2; font-size: 13px; line-height: 1.6; }
-.tg-notice strong { display: block; }
-.tg-step { font-size: 13px; font-weight: 700; color: #8f1d1d; }
-.tg-account form { display: grid; gap: 13px; }
-.tg-account label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
-.tg-account input:not([type='checkbox']) { width: 100%; min-width: 0; min-height: 46px; padding: 0 13px; border: 1px solid #dfc18e; border-radius: 10px; background: #fff; color: #43210b; font-size: 16px; }
-.tg-account input[readonly] { background: #f6ecd8; }
-.tg-inline { display: grid; grid-template-columns: 1fr 112px; gap: 9px; }
-.tg-captcha { display: grid; place-items: center; border-radius: 10px; background: #43210b; color: #ffd35c; font-size: 17px; letter-spacing: 4px; }
-.tg-account .tg-agree { display: flex; align-items: center; font-weight: 400; min-height: 32px; }
-.tg-agree input { width: 20px; height: 20px; accent-color: #8f1d1d; }
-.tg-status { padding: 10px 12px; border-radius: 9px; background: #e4f2df; color: #24511b; font-size: 13px; line-height: 1.6; }
-.tg-status.error { background: #fde3df; color: #8f1d1d; }
-.tg-official { margin-top: 18px; font-size: 13px; line-height: 2; }
-.tg-official span { display: block; }
-.tg-official a { margin: 0 16px 0 0; }
-@media (max-width: 640px) {
-  .tg-header { padding-inline: 14px; min-height: 60px; }
-  .tg-brand { font-size: 21px; }
-  .tg-brand span { width: 30px; height: 30px; margin-right: 7px; font-size: 20px; }
-  .tg-header :is(.tg-primary, .tg-secondary) { padding-inline: 13px; min-height: 40px; }
-  .tg-shell main { padding: 16px 14px 30px; }
-  .tg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px 10px; }
-  .tg-list-head { gap: 10px; }
-  .tg-search { width: 190px; }
-  .tg-page .tg-tabs { gap: 5px; scrollbar-width: none; }
-  .tg-tabs button { padding-inline: 7px; }
-  .tg-tabs small { margin-left: 3px; }
-  .tg-rail .tg-game { flex-basis: 98px; }
-  .tg-player { height: 74svh; margin-inline: -14px; border-radius: 0; }
-  .tg-footer { padding-inline: 14px; }
+.twgolife-theme {
+  color-scheme: dark;
+  scrollbar-color: #427065 #041915;
+  scroll-padding-block: 78px 100px;
+  --web-background: #031b19;
+  --mobile-base: #071f1c;
+  --mobile-border: #daba7852;
+  --mobile-background-image:
+    radial-gradient(ellipse 95% 510px at 28% 150px, #1f796142, transparent),
+    linear-gradient(#0f4036, #082d28 550px, #071f1c 1100px);
+  --header-surface: #072824fa;
+  --panel-surface: #103931;
+  --panel-border: #d6ba7652;
+  --surface-inset: #031e1bd9;
+  --surface-raised: #155047;
+  --section-surface: linear-gradient(145deg, #18483d88, transparent 440px), #0a2b26;
+  --section-border: #b5dcb033;
+  --section-shadow: inset 0 1px #e0ffec0a, 0 6px 12px #00100c26;
+  --text-primary: #fff8df;
+  --text-secondary: #c2dcd3;
+  --text-muted: #9dc0b7;
+  --accent: #ffdf92;
+  --accent-border: #c6a767;
+  --on-accent: #40260c;
+  --primary-gradient: linear-gradient(180deg, #fff3bf, #f5d184 54%, #dfac58);
+  --pink-action-gradient: var(--primary-gradient);
 }
-@media (max-width: 350px) { .tg-brand { font-size: 18px; } .tg-list-head { flex-wrap: wrap; } .tg-search { width: 100%; } }
+
+.twgolife-theme body { font-family: 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif; }
+.twgolife-theme:has(.tg-dialog[open]) { overflow: hidden; }
+.tg-page a { color: inherit; text-decoration: none; }
+.tg-page :is(a, button, input, iframe):focus-visible { outline: 2px solid #ffdc78; outline-offset: 2px; }
+.tg-page :is(.tg-primary, .tg-secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 6px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tg-primary { border: 1px solid #ffdf93; color: var(--on-accent); background: var(--primary-gradient); box-shadow: inset 0 1px #fff7cf, 0 2px 6px #00140852; }
+.tg-secondary { border: 1px solid #d9bf7891; background: linear-gradient(#22584c, #0d3a33); color: var(--accent); box-shadow: inset 0 1px #ffffff19, 0 2px 6px #00140852; }
+.tg-page button:disabled { opacity: .65; }
+.tg-shell { display: flex; flex-direction: column; }
+.tg-shell main { flex: 1; padding: 14px 16px 24px; container-type: inline-size; }
+.tg-header { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-height: 68px; border-bottom: 1px solid var(--panel-border); box-shadow: 0 4px 14px #01100e45; }
+.tg-page .tg-header button { width: 18%; font-size: 16px; letter-spacing: .08em; }
+.tg-page .tg-header .tg-menu { width: 39px; min-height: 39px; padding: 0; margin-right: 3px; }
+.tg-menu svg { stroke-width: 2.4; }
+.tg-brand { display: inline-flex; margin-right: auto; }
+.tg-brand img { width: auto; height: 56px; }
+
+@media (min-width: 521px) {
+  .tg-page::before, .tg-page::after {
+    content: '';
+    position: fixed;
+    inset: 0 50% 0 0;
+    background: linear-gradient(#0318121a, #0113114d), url('/assets/twgolife/moon-valley.webp') left center / max(200%, 178vh) auto;
+    pointer-events: none;
+  }
+  .tg-page::after { inset-inline: 50% 0; background-position: right center; }
+}
+.tg-page .desktop-design-tools { gap: 14px; }
+.tg-page .desktop-design-tools a { padding-inline: 20px; font-size: 14px; }
+.tg-page :is(.banner-type-control, .game-brightness-control).compact { padding: 14px 16px; background: #092d27d9; backdrop-filter: blur(12px); }
+.tg-page .banner-type-control.compact .banner-type-copy > span, .tg-page .game-brightness-control.compact .game-brightness-heading { font-size: 14px; }
+.tg-page .banner-type-control.compact .banner-type-copy > small, .tg-page .game-brightness-control.compact .game-brightness-limits { font-size: 12px; }
+.tg-page .banner-type-toggle::before { border-color: var(--panel-border); }
+.tg-page .banner-type-toggle[aria-checked='true']::before { border-color: var(--accent); }
+.tg-page .banner-type-toggle > span { background: #fff7df; }
+.tg-page .game-brightness-heading output { color: var(--accent); }
+.tg-page .game-brightness-slider::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--accent) 0 var(--slider-fill), #3c6156 var(--slider-fill) 100%); }
+.tg-page .game-brightness-slider::-moz-range-track { background: #3c6156; }
+.tg-page .game-brightness-slider::-moz-range-progress { background: var(--accent); }
+.tg-page .game-brightness-slider::-webkit-slider-thumb { border-color: #fff3c3; }
+.tg-page .game-brightness-slider::-moz-range-thumb { border-color: #fff3c3; }
+
+/* Announcement, search and game categories */
+.tg-page .notice-search { height: clamp(38px, 9.5cqi, 44px); margin-top: 2.6cqi; }
+.tg-page .notice-bar, .tg-search { gap: 8px; color: var(--text-secondary); font-size: clamp(11px, 3.4cqi, 15px); }
+.tg-page .notice-bar img { filter: none; object-fit: contain; }
+.tg-page .notice-bar p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tg-page .notice-bar strong { color: var(--accent); font: 800 1.15em 'Baloo 2', sans-serif; }
+.tg-page .notice-search button { min-height: 0; width: 44px; padding: 0; }
+.tg-search { display: flex; align-items: center; min-width: 0; flex: 1; padding: 0 10px; border: 1px solid var(--accent-border); border-radius: 9px; background: var(--surface-inset); }
+.tg-search input { flex: 1; width: 0; min-width: 0; border: 0; background: none; color: var(--text-primary); font-size: 16px; }
+.tg-search input:focus-visible { outline: none; }
+.tg-search:focus-within { box-shadow: 0 0 0 1px var(--accent); }
+.tg-page ::placeholder { color: var(--text-muted); opacity: 1; }
+.tg-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.7cqi; margin: 3cqi -6px 3.5cqi; padding: 2.6cqi 1.8cqi 2cqi; border: 1px solid var(--section-border); border-radius: 16px; background: var(--surface-inset); box-shadow: inset 0 3px 9px #00121045, 0 1px #ffffff0d; }
+.tg-tabs button { flex-direction: column; gap: 1cqi; color: var(--text-secondary); font-size: clamp(12px, 3.5cqi, 15px); font-weight: 700; }
+.tg-tabs span { display: grid; place-items: center; width: min(100%, 13.6cqi); aspect-ratio: 1; border-radius: 24%; border: 1px solid #acceab38; background: radial-gradient(ellipse at 50% 0, #2e6759, #123a33 84%); box-shadow: inset 0 1px #fff2, 0 3px 7px #0003; }
+.tg-tabs img { width: 78%; height: 78%; object-fit: contain; filter: drop-shadow(0 2px 1px #021a1799); }
+.tg-tabs button[aria-pressed='true'] { color: var(--accent); }
+.tg-tabs button[aria-pressed='true'] span { background: var(--primary-gradient); border-color: #fff1b4; box-shadow: inset 0 1px 2px #fff6ca, 0 0 12px #ffcc5538; }
+.tg-tabs button[aria-pressed='true'] img { filter: drop-shadow(0 2px 1px #60310b50); }
+
+.tg-page .game-section { padding: 0 2cqi 3cqi; margin-inline: -6px; }
+.tg-page .game-section + .game-section { margin-top: 4cqi; }
+.tg-page .section-heading { min-height: clamp(48px, 12cqi, 56px); border-color: #e3d5a324; margin: 0 0 2.6cqi; padding: 0 2px; }
+.tg-page .section-heading h2 { font-size: clamp(16px, 4.4cqi, 20px); letter-spacing: .04em; color: var(--accent); }
+.tg-page .section-heading h2 img { filter: none; }
+.tg-page .game-count { font-size: 13px; }
+.tg-more { gap: 5px; border-radius: 8px; border: 1px solid var(--panel-border); background: #17493e; color: #f4e2b2; font-size: 13px; padding: 6px 10px; font-weight: 600; }
+.tg-game { display: block; min-width: 0; }
+.tg-game img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; filter: brightness(var(--game-brightness)) drop-shadow(0 3px 4px #00130d6b); }
+.tg-page .game-grid { gap: 2cqi; }
+.tg-empty { display: grid; justify-items: center; gap: 18px; padding: 32px 12px; text-align: center; line-height: 1.8; overflow-wrap: anywhere; }
+
+.tg-footer {
+  --nav-space: 0px;
+  padding: 12px 5% calc(20px + var(--nav-space) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--panel-border);
+  background: linear-gradient(#041e1b99, #031c19cf 74%), url('/assets/twgolife/moon-valley.webp') center 43% / cover;
+}
+.tg-footer:has(+ nav) { --nav-space: 80px; }
+.tg-footer-links, .tg-footer-note { display: flex; align-items: center; }
+.tg-footer-links { gap: clamp(12px, 4vw, 22px); padding-bottom: 8px; }
+.tg-footer-links a { min-height: 44px; }
+.tg-footer-links .tg-brand img { height: 46px; }
+.tg-footer-links a:not(.tg-brand) { display: inline-flex; align-items: center; gap: 3px; color: var(--accent); font-size: clamp(12px, 3.3vw, 14px); font-weight: 600; }
+.tg-to-top svg { transform: rotate(-90deg); }
+.tg-footer-note { justify-content: center; gap: 7px; padding-top: 13px; border-top: 1px solid #e8c77d38; color: var(--text-secondary); font-size: clamp(12px, 3.2vw, 13px); }
+.tg-age { display: grid; place-items: center; width: 29px; height: 29px; border: 1.5px solid; border-radius: 50%; color: var(--accent); font: 700 13px/1 'Baloo 2', sans-serif; }
+.tg-footer-note span:last-child { margin-left: 6px; padding-left: 13px; border-left: 1px solid #e8c77d59; color: var(--text-muted); }
+
+.tg-page .bottom-nav { border-color: #ceae68a8; background: linear-gradient(#195045fa, #092b26fa); box-shadow: inset 0 1px 2px #fff2b738, 0 -6px 20px #02141170; }
+.tg-page .bottom-nav button { color: var(--text-secondary); font-size: clamp(12px, 3.4vw, 15px); gap: 3px; padding-bottom: 7px; }
+.tg-page .bottom-nav img { width: 39px; height: 39px; }
+.tg-page .bottom-nav button img { filter: drop-shadow(0 2px 2px #00130fb3); }
+.tg-page .bottom-nav .tg-browse img { width: 68px; height: 50px; margin-top: -14px; }
+.tg-page .bottom-nav .active { color: var(--accent); background: linear-gradient(#f3cf7f21, #ddbf6910); box-shadow: inset 0 1px 0 #ffd98769; }
+.tg-page .bottom-nav .active::after { background: var(--accent); box-shadow: 0 -2px 8px #ffc2664d; }
+
+/* Game detail */
+.tg-shell .tg-detail { padding-top: 6px; }
+.tg-page .tg-back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 14px; color: var(--text-secondary); }
+.tg-game-head { display: flex; align-items: center; gap: 14px; margin: 10px 0 20px; }
+.tg-game-head > img { width: min(25%, 100px); height: auto; }
+.tg-game-head h1 { margin: 4px 0; font-size: clamp(18px, 5cqi, 24px); line-height: 1.3; }
+.tg-game-head small, .tg-player small { color: var(--text-secondary); font-size: 13px; }
+.tg-save { gap: 6px; font-size: 14px; min-height: 34px; color: var(--accent); }
+.tg-save img { width: 18px; }
+.tg-save[aria-pressed='false'] img { filter: grayscale(1); }
+.tg-player { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; min-height: 320px; border: 1px solid var(--panel-border); border-radius: 16px; overflow: hidden; background: linear-gradient(#001f1a22, #021815bd), url('/assets/twgolife/moon-valley.webp') center / cover; }
+.tg-player > img { width: 135px; }
+.tg-player .tg-primary { padding-inline: 36px; font-size: 17px; }
+.tg-player.playing { height: min(76svh, 760px); }
+.tg-player iframe { width: 100%; height: 100%; border: 0; background: #000; }
+.tg-player-note { margin: 12px 0 24px; font-size: 13px; line-height: 1.8; color: var(--text-secondary); }
+.tg-player-note a, .tg-official a { display: inline-block; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Side menu, activity panels and local account demo */
+.tg-dialog { width: min(420px, calc(100% - 28px)); max-height: calc(100dvh - 28px); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--panel-border); border-radius: 20px; background: linear-gradient(150deg, #16493f, #062622 420px); color: var(--text-primary); box-shadow: 0 10px 50px #0006; }
+.tg-dialog::backdrop { background: #000f0de0; }
+.tg-dialog-body { position: relative; padding: 22px; }
+.tg-close { position: absolute; right: 10px; top: 12px; width: 40px; height: 40px; border-radius: 50%; color: var(--text-secondary); background: #0014103b; }
+.tg-drawer { inset: 0 auto 0 max(0px, 50% - var(--mobile-max-width) / 2); width: min(85vw, 320px); margin: 0; height: 100dvh; max-height: none; border-radius: 0 18px 18px 0; }
+.tg-drawer .tg-brand img { height: 64px; }
+.tg-drawer-auth { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0 10px; }
+.tg-drawer-link { display: flex; width: 100%; gap: 12px; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--section-border); font-size: 15px; font-weight: 600; }
+.tg-drawer-link img { width: 32px; height: 32px; object-fit: contain; }
+.tg-drawer-link svg { margin-left: auto; color: var(--accent); }
+.tg-drawer .compact { margin-top: 14px; }
+.tg-account { padding-top: 36px; }
+.tg-segment { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 12px; background: var(--surface-inset); }
+.tg-segment button { min-height: 42px; border-radius: 9px; font-size: 15px; font-weight: 700; }
+.tg-segment button[aria-pressed='true'] { background: var(--primary-gradient); color: var(--on-accent); }
+.tg-notice { margin: 14px 0; padding: 11px 13px; border: 1px solid #eed17c40; border-radius: 10px; background: #ebc97212; font-size: 13px; line-height: 1.6; }
+.tg-notice strong { display: block; color: var(--accent); }
+.tg-step { font-size: 13px; font-weight: 700; color: var(--accent); }
+.tg-account form { display: grid; gap: 13px; }
+.tg-account label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; }
+.tg-account label small { color: var(--text-muted); font-weight: 400; }
+.tg-account input:not([type='checkbox']) { width: 100%; min-width: 0; min-height: 46px; padding: 0 13px; border: 1px solid var(--panel-border); border-radius: 10px; background: var(--surface-inset); color: var(--text-primary); font-size: 16px; }
+.tg-account input[readonly] { color: var(--text-secondary); }
+.tg-inline { display: grid; grid-template-columns: 1fr 112px; gap: 9px; }
+.tg-captcha { display: grid; place-items: center; border-radius: 10px; background: var(--surface-raised); color: var(--accent); font-size: 17px; letter-spacing: 4px; }
+.tg-account .tg-agree { display: flex; align-items: center; font-weight: 400; min-height: 32px; }
+.tg-agree input { width: 20px; height: 20px; accent-color: var(--accent); }
+.tg-status { padding: 10px 12px; border-radius: 9px; background: #1c4933; color: #d4f7aa; font-size: 13px; line-height: 1.6; }
+.tg-status.error { background: #622a22; color: #ffe1c8; }
+.tg-official { margin-top: 18px; font-size: 13px; line-height: 2; color: var(--text-secondary); }
+.tg-official span { display: block; }
+.tg-official a { margin-right: 16px; }
+
+@media (max-width: 460px) {
+  .tg-header { padding: 6px 12px; min-height: 60px; gap: 6px; }
+  .tg-header .tg-brand img { height: 50px; }
+  .tg-page .tg-header button { width: 17.5%; min-height: 38px; font-size: 15px; padding: 5px 8px; }
+  .tg-page .tg-header .tg-menu { min-height: 35px; width: 35px; margin: 0; }
+  .tg-shell main { padding: 12px 12px 20px; }
+  .tg-player.playing { margin-inline: -12px; border: 0; border-radius: 0; }
+  .tg-page .bottom-nav img { width: 35px; height: 35px; }
+  .tg-page .bottom-nav .tg-browse img { width: 60px; height: 45px; }
+}
+@media (max-width: 359px) {
+  .tg-header { padding-inline: 9px; gap: 5px; }
+  .tg-header .tg-brand img { height: 46px; }
+  .tg-page .notice-bar { gap: 5px; padding-inline: 7px; }
+  .tg-page .notice-bar img { width: 20px; }
+  .tg-page .notice-search button { width: 38px; }
+  .tg-dialog-body { padding-inline: 16px; }
+}
+.tg-watch { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; }
+.tg-drawer .tg-watch { margin-top: 12px; }
+.tg-invite-link { width: 100%; padding: 12px 14px; border: 1px solid #caa96780; border-radius: 10px; background: #001a16; color: #fff2cf; font: inherit; font-size: 14px; text-overflow: ellipsis; }
+.tg-invite { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.tg-invite > img { width: 96px; }
+.tg-invite :is(h2, p) { margin: 0; }
+.tg-invite .tg-primary { width: 100%; }

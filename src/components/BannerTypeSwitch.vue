@@ -2,7 +2,12 @@
 import { useId } from 'vue'
 import { useBannerType } from '../bannerType'
 
-defineProps({ compact: Boolean })
+defineProps({
+  compact: Boolean,
+  label: { type: String, default: 'Banner type switch' },
+  motionText: { type: String, default: 'Artwork + motion' },
+  imageText: { type: String, default: 'Original image' },
+})
 const { bannerType, setBannerType } = useBannerType()
 const labelId = useId()
 const descriptionId = useId()
@@ -10,7 +15,7 @@ const descriptionId = useId()
 
 <template>
   <div class="banner-type-control" :class="{ compact }">
-    <div class="banner-type-copy"><span :id="labelId">Banner type switch</span><small :id="descriptionId">{{ bannerType === 'layered' ? 'Artwork + motion' : 'Original image' }}</small></div>
+    <div class="banner-type-copy"><span :id="labelId">{{ label }}</span><small :id="descriptionId">{{ bannerType === 'layered' ? motionText : imageText }}</small></div>
     <button type="button" role="switch" class="banner-type-toggle" :aria-labelledby="labelId" :aria-describedby="descriptionId" :aria-checked="bannerType === 'layered'" @click="setBannerType(bannerType === 'layered' ? 'image' : 'layered')"><span /></button>
   </div>
 </template>

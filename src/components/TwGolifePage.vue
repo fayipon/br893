@@ -1,43 +1,131 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
 import PinoyIcon from './PinoyIcon.vue'
+import BannerTypeSwitch from './BannerTypeSwitch.vue'
+import GameBrightnessControl from './GameBrightnessControl.vue'
 import TwGolifeAccount from './TwGolifeAccount.vue'
+import TwGolifeActivities from './TwGolifeActivities.vue'
+import TwGolifeHero from './TwGolifeHero.vue'
+import TwGolifeWelcome from './TwGolifeWelcome.vue'
+import { useGameBrightness } from '../gameBrightness'
 import data from '../data/twgolife.json'
 import { filterGames, gameFrameUrl } from '../twgolifeApi'
 import '../styles/twgolife.css'
 
 const baseUrl = import.meta.env.BASE_URL
 const asset = path => `${baseUrl}${path}`
+const icon = name => asset(`assets/twgolife/${name}.webp`)
+const logo = asset('assets/twgolife/xibagou-logo.svg')
 const params = new URLSearchParams(location.search)
 const homeUrl = `${baseUrl}?page=twgolife`
 const gameUrl = game => `${homeUrl}&game=${game.id}`
-const categoryUrl = id => id === 'all' ? homeUrl : `${homeUrl}&category=${id}`
-const categories = [{ id: 'all', name: '全部' }, ...data.categories].map(item => ({ ...item, count: filterGames(data.games, item.id).length }))
-const categoryName = id => categories.find(item => item.id === id)?.name
-
+const categoryUrl = id => id === 'hot' ? homeUrl : `${homeUrl}&category=${id}`
+const categories = [
+  { id: 'hot', name: '熱門' },
+  ...data.categories,
+  { id: 'all', name: '全部', icon: 'gamepad' },
+]
+const saved = { id: 'saved', name: '我的收藏', icon: 'star' }
+const views = [...categories, saved]
+const categoryName = id => views.find(item => item.id === id)?.name
+const byId = id => data.games.find(item => item.id === id)
 const requestedGame = params.get('game')
-const game = data.games.find(item => String(item.id) === requestedGame)
-const category = ref(categories.some(item => item.id === params.get('category')) ? params.get('category') : 'all')
+const game = byId(Number(requestedGame))
+const category = ref(categoryName(params.get('category')) ? params.get('category') : 'hot')
 const keyword = ref('')
-const games = computed(() => filterGames(data.games, category.value, keyword.value))
-const latest = data.latest.map(id => data.games.find(item => item.id === id))
-const related = game ? data.games.filter(item => item.category === game.category && item.id !== game.id).slice(0, 6) : []
+const searchInput = ref(null)
+const searching = ref(false)
+const catalogue = ref(null)
 const playing = ref(false)
 const player = ref(null)
 const dialog = ref(null)
-const accountMode = ref('login')
-const dialogOpen = ref(false)
+const panel = ref('')
+const activities = ref(null)
+const welcoming = ref(false)
+const inviteUrl = new URL(homeUrl, location.href).href
+const inviteInput = ref(null)
+const copied = ref('')
+const { gameBrightness } = useGameBrightness()
+const bannerLabels = { label: '主視覺動態', motionText: '播放動態', imageText: '靜態圖片' }
 
-if (game) document.title = `${game.name} · TwGolife`
-watch(category, id => history.replaceState(null, '', categoryUrl(id)))
-watch(dialogOpen, open => { document.body.style.overflow = open ? 'hidden' : '' })
+const favoritesKey = 'twgolife.favorites'
+const favorites = ref([])
+try {
+  const ids = JSON.parse(localStorage.getItem(favoritesKey))
+  if (Array.isArray(ids)) favorites.value = ids.filter(byId)
+} catch { /* Storage is optional in private browsing. */ }
 
-async function openAccount(mode) {
-  accountMode.value = mode
-  dialogOpen.value = true
-  await nextTick()
-  dialog.value.showModal()
+function toggleFavorite(id) {
+  favorites.value = favorites.value.includes(id) ? favorites.value.filter(value => value !== id) : [id, ...favorites.value]
+  try { localStorage.setItem(favoritesKey, JSON.stringify(favorites.value)) } catch { /* Keep in memory. */ }
 }
+
+const featured = [495, 359, 344, 496, 449, 28, 497, 238, 156, 295, 299, 384, 459, 108, 120, 119, 296, 222].map(byId)
+const batch = ref(0)
+const latest = data.latest.map(byId)
+const groups = data.categories.map(item => ({ ...item, games: filterGames(data.games, item.id) }))
+const sections = computed(() => {
+  if (game) {
+    const related = filterGames(data.games, game.category).filter(item => item !== game)
+    return [{ id: game.category, name: `更多${categoryName(game.category)}`, games: related.slice(0, 6) }]
+  }
+  if (category.value === 'hot' && !keyword.value.trim()) {
+    return [
+      { id: 'featured', name: '熱門推薦', icon: 'trophy', games: featured.slice(batch.value, batch.value + 6) },
+      { id: 'latest', name: '最新遊戲', icon: 'hot', games: latest },
+      ...groups.map(group => ({ ...group, games: group.games.slice(0, 6), total: group.games.length })),
+    ]
+  }
+  const view = views.find(item => item.id === category.value)
+  const items = view === saved ? favorites.value.map(byId) : data.games
+  const games = filterGames(items, ['hot', 'saved'].includes(view.id) ? 'all' : view.id, keyword.value)
+  const name = keyword.value.trim() ? '搜尋結果' : view.id === 'all' ? '全部遊戲' : view.name
+  return [{ ...view, name, games }]
+})
+
+if (game) document.title = `${game.name} · 西八狗`
+watch(category, id => history.replaceState(null, '', categoryUrl(id)))
+
+async function openPanel(name) {
+  panel.value = name
+  await nextTick()
+  if (!dialog.value.open) dialog.value.showModal()
+  dialog.value.scrollTop = 0
+}
+
+async function copyInvite() {
+  try {
+    await navigator.clipboard.writeText(inviteUrl)
+    copied.value = '已複製連結。示範活動，沒有實際發放點數。'
+  } catch {
+    inviteInput.value.focus()
+    copied.value = '無法自動複製，請手動複製上方連結。'
+  }
+}
+
+async function showGames(id) {
+  dialog.value.close()
+  if (requestedGame) {
+    location.href = categoryUrl(id)
+    return
+  }
+  category.value = id
+  searching.value = false
+  keyword.value = ''
+  await nextTick()
+  if (id === 'hot') window.scrollTo(0, 0)
+  else catalogue.value.scrollIntoView()
+}
+
+async function toggleSearch() {
+  searching.value = !searching.value
+  keyword.value = ''
+  if (searching.value) {
+    await nextTick()
+    searchInput.value.focus()
+  }
+}
+
 async function play() {
   playing.value = true
   await nextTick()
@@ -46,48 +134,152 @@ async function play() {
 </script>
 
 <template>
-  <div class="tg-page">
+  <div id="tg-top" class="tg-page" :style="{ '--game-brightness': gameBrightness / 100 }">
     <a class="skip-link" href="#tg-main">跳至主要內容</a>
-    <div class="tg-shell">
-      <header class="tg-header">
-        <a class="tg-brand" :href="homeUrl" aria-label="TwGolife 首頁"><span aria-hidden="true">G</span>Tw<b>Golife</b></a>
-        <div><button class="tg-secondary" @click="openAccount('login')">登入</button><button class="tg-primary" @click="openAccount('register')">註冊</button></div>
+    <aside class="desktop-design-tools" aria-label="預覽設定">
+      <a class="tg-secondary" :href="baseUrl"><PinoyIcon name="left" :size="16" />專案入口</a>
+      <BannerTypeSwitch v-if="!requestedGame" compact v-bind="bannerLabels" />
+      <GameBrightnessControl compact label="遊戲圖片亮度" />
+      <button class="tg-secondary tg-watch" @click="welcoming = true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z" /></svg>看註冊動畫</button>
+    </aside>
+
+    <div class="mobile-shell tg-shell">
+      <header class="site-header tg-header">
+        <button type="button" class="tg-secondary tg-menu" aria-label="開啟選單" @click="openPanel('menu')"><PinoyIcon name="menu" /></button>
+        <a class="tg-brand" :href="homeUrl" aria-label="西八狗 首頁"><img :src="logo" alt="" width="628" height="208" /></a>
+        <button class="tg-secondary" @click="openPanel('login')">登入</button>
+        <button class="tg-primary" @click="openPanel('register')">註冊</button>
       </header>
 
-      <main v-if="requestedGame" id="tg-main">
-        <a class="tg-back" :href="game ? categoryUrl(game.category) : homeUrl"><PinoyIcon name="left" :size="16" />{{ game ? `返回${categoryName(game.category)}` : '返回遊戲列表' }}</a>
-        <template v-if="game">
-          <section class="tg-game-head">
-            <img :src="asset(game.image)" alt="" width="240" height="240" />
-            <div><small>{{ categoryName(game.category) }} · ID {{ game.id }}</small><h1>{{ game.name }}</h1><p>訪客試玩，由 golifu.com 提供。</p></div>
-          </section>
-          <section class="tg-player" :class="{ playing }" aria-label="遊戲畫面">
-            <iframe v-if="playing" ref="player" :src="gameFrameUrl(game.id)" :title="`${game.name} 試玩`" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-modals" referrerpolicy="no-referrer" />
-            <button v-else class="tg-primary" @click="play">開始試玩</button>
-          </section>
-          <p class="tg-player-note"><span>部分遊戲未開放訪客試玩，畫面可能是空白。</span><a :href="gameFrameUrl(game.id)" target="_blank" rel="noopener noreferrer">在新分頁開啟</a></p>
-          <section class="tg-section" aria-labelledby="tg-related"><h2 id="tg-related">更多{{ categoryName(game.category) }}</h2><div class="tg-grid"><a v-for="item in related" :key="item.id" class="tg-game" :href="gameUrl(item)"><img :src="asset(item.image)" alt="" width="240" height="240" loading="lazy" /><span>{{ item.name }}</span></a></div></section>
+      <main id="tg-main" :class="{ 'tg-detail': requestedGame }">
+        <template v-if="requestedGame">
+          <a class="tg-back" :href="game ? categoryUrl(game.category) : homeUrl"><PinoyIcon name="left" :size="16" />{{ game ? `返回${categoryName(game.category)}` : '返回遊戲列表' }}</a>
+          <template v-if="game">
+            <section class="tg-game-head">
+              <img :src="asset(game.image)" alt="" width="240" height="240" />
+              <div>
+                <small>{{ categoryName(game.category) }} · ID {{ game.id }}</small>
+                <h1>{{ game.name }}</h1>
+                <button class="tg-save" :aria-pressed="favorites.includes(game.id)" @click="toggleFavorite(game.id)">
+                  <img :src="icon('star')" alt="" />{{ favorites.includes(game.id) ? '已收藏' : '加入收藏' }}
+                </button>
+              </div>
+            </section>
+            <section class="tg-player" :class="{ playing }" aria-label="遊戲畫面">
+              <iframe v-if="playing" ref="player" :src="gameFrameUrl(game.id)" :title="`${game.name} 試玩`" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-modals" referrerpolicy="no-referrer" />
+              <template v-else>
+                <img :src="asset(game.image)" alt="" />
+                <button class="tg-primary" @click="play"><PinoyIcon name="gamepad" />開始試玩</button>
+                <small>訪客試玩由 golifu.com 提供</small>
+              </template>
+            </section>
+            <p class="tg-player-note">部分遊戲未開放訪客試玩，畫面可能是空白。<a :href="gameFrameUrl(game.id)" target="_blank" rel="noopener noreferrer">在新分頁開啟</a></p>
+          </template>
+          <div v-else class="tg-empty"><h1>找不到這款遊戲</h1><p>它可能已經下架，請回列表選擇其他遊戲。</p></div>
         </template>
-        <div v-else class="tg-empty"><h1>找不到這款遊戲</h1><p>它可能已經下架，請回列表選擇其他遊戲。</p></div>
+
+        <template v-else>
+          <h1 class="sr-only">西八狗 遊戲大廳</h1>
+          <TwGolifeHero :home-url="homeUrl" :paused="!!panel || welcoming || !!activities?.active" @login="openPanel('login')" @register="openPanel('register')" @invite="copied = ''; openPanel('invite')" />
+          <TwGolifeActivities ref="activities" :home-url="homeUrl" @browse="showGames('all')" />
+
+          <div ref="catalogue" class="tg-catalogue">
+            <div class="notice-search">
+              <div v-if="!searching" class="notice-bar">
+                <img :src="icon('speaker')" alt="" width="25" height="25" />
+                <p>歡迎來到 <strong>西八狗</strong>！共 {{ data.games.length }} 款遊戲</p>
+              </div>
+              <label v-else class="tg-search">
+                <PinoyIcon name="search" :size="19" />
+                <input ref="searchInput" v-model="keyword" type="search" aria-label="搜尋遊戲名稱或 ID" placeholder="搜尋遊戲名稱或 ID" @keydown.esc.prevent="toggleSearch" />
+              </label>
+              <button class="tg-secondary" :aria-label="searching ? '關閉搜尋' : '搜尋遊戲'" :aria-expanded="searching" @click="toggleSearch">
+                <PinoyIcon :name="searching ? 'close' : 'search'" :size="23" />
+              </button>
+            </div>
+            <div class="tg-tabs" role="group" aria-label="遊戲分類">
+              <button v-for="item in categories" :key="item.id" :aria-pressed="category === item.id" @click="category = item.id">
+                <span><img :src="icon(item.icon || item.id)" alt="" /></span>{{ item.name }}
+              </button>
+            </div>
+          </div>
+        </template>
+
+        <template v-if="!requestedGame || game">
+          <section v-for="section in sections" :key="section.id" class="game-section" :aria-labelledby="`tg-${section.id}`">
+            <div class="section-heading">
+              <h2 :id="`tg-${section.id}`"><img :src="icon(section.icon || section.id)" alt="" width="26" height="26" />{{ section.name }}</h2>
+              <button v-if="section.id === 'featured'" class="tg-more" @click="batch = (batch + 6) % featured.length"><PinoyIcon name="refresh" :size="16" />換一批</button>
+              <button v-else-if="section.total" class="tg-more" @click="showGames(section.id)">查看全部 {{ section.total }}<PinoyIcon name="right" :size="14" /></button>
+              <span v-else class="game-count" role="status">共 {{ section.games.length }} 款</span>
+            </div>
+            <div v-if="section.games.length" class="game-grid">
+              <a v-for="item in section.games" :key="item.id" class="tg-game" :href="gameUrl(item)">
+                <img :src="asset(item.image)" :alt="item.name" width="240" height="240" loading="lazy" decoding="async" />
+              </a>
+            </div>
+            <div v-else class="tg-empty">
+              <template v-if="keyword.trim()">
+                <p>找不到符合「{{ keyword }}」的遊戲。</p>
+                <button class="tg-secondary" @click="keyword = ''; searchInput.focus()">清除搜尋條件</button>
+              </template>
+              <template v-else>
+                <p>還沒有收藏。打開遊戲頁，點「加入收藏」就能在這裡找到它。</p>
+                <button class="tg-primary" @click="showGames('all')">探索遊戲</button>
+              </template>
+            </div>
+          </section>
+        </template>
       </main>
 
-      <main v-else id="tg-main">
-        <h1 class="sr-only">TwGolife 遊戲大廳</h1>
-        <section class="tg-section tg-latest" aria-labelledby="tg-latest"><h2 id="tg-latest">最新遊戲</h2><div class="tg-rail"><a v-for="item in latest" :key="item.id" class="tg-game" :href="gameUrl(item)"><img :src="asset(item.image)" alt="" width="240" height="240" /><span>{{ item.name }}</span></a></div></section>
-        <section class="tg-section" aria-labelledby="tg-list">
-          <div class="tg-list-head"><h2 id="tg-list">遊戲列表</h2><label class="tg-search"><PinoyIcon name="search" :size="17" /><input v-model="keyword" type="search" aria-label="搜尋遊戲名稱或 ID" placeholder="搜尋名稱或 ID" /></label></div>
-          <div class="tg-tabs" role="group" aria-label="遊戲分類"><button v-for="item in categories" :key="item.id" :aria-pressed="category === item.id" @click="category = item.id">{{ item.name }}<small>{{ item.count }}</small></button></div>
-          <p class="sr-only" role="status">共 {{ games.length }} 款遊戲</p>
-          <div v-if="games.length" class="tg-grid"><a v-for="item in games" :key="item.id" class="tg-game" :href="gameUrl(item)"><img :src="asset(item.image)" alt="" width="240" height="240" loading="lazy" decoding="async" /><span>{{ item.name }}</span></a></div>
-          <div v-else class="tg-empty"><p>這個分類沒有符合「{{ keyword }}」的遊戲。</p><button class="tg-secondary" @click="keyword = ''; category = 'all'">清除搜尋條件</button></div>
-        </section>
-      </main>
-
-      <footer class="tg-footer"><a :href="baseUrl"><PinoyIcon name="left" :size="14" />專案入口</a><span>介面示範，非官方網站 · 未滿 18 歲請勿使用</span></footer>
+      <footer class="tg-footer">
+        <div class="tg-footer-links">
+          <a class="tg-brand" :href="homeUrl" aria-label="西八狗 首頁"><img :src="logo" alt="" width="628" height="208" /></a>
+          <a :href="baseUrl"><PinoyIcon name="left" :size="15" />專案入口</a>
+          <a class="tg-to-top" href="#tg-top">回到頂部<PinoyIcon name="right" :size="15" /></a>
+        </div>
+        <p class="tg-footer-note">
+          <span class="tg-age" aria-hidden="true">18+</span>未滿 18 歲請勿使用
+          <span>非官方示範網站</span>
+        </p>
+      </footer>
+      <nav v-if="!requestedGame" class="bottom-nav" aria-label="主要導覽">
+        <button :class="{ active: category === 'hot' }" @click="showGames('hot')"><img :src="icon('home')" alt="" />首頁</button>
+        <button @click="activities.open()"><img :src="icon('gift')" alt="" />活動</button>
+        <button class="tg-browse" :class="{ active: !['hot', 'saved'].includes(category) }" @click="showGames('all')"><img :src="icon('gamepad')" alt="" />遊戲大廳</button>
+        <button :class="{ active: category === 'saved' }" @click="showGames('saved')"><img :src="icon('star')" alt="" />收藏</button>
+        <button @click="openPanel('login')"><img :src="icon('profile')" alt="" />會員</button>
+      </nav>
     </div>
 
-    <dialog ref="dialog" class="tg-dialog" aria-label="會員帳號" @click="event => { if (event.target === dialog) dialog.close() }" @close="dialogOpen = false">
-      <div v-if="dialogOpen" class="tg-dialog-body"><button class="tg-close" aria-label="關閉" @click="dialog.close()"><PinoyIcon name="close" :size="20" /></button><TwGolifeAccount :key="accountMode" :mode="accountMode" @change-mode="accountMode = $event" /></div>
+    <dialog ref="dialog" class="tg-dialog" :class="{ 'tg-drawer': panel === 'menu' }" :aria-label="{ menu: '選單', invite: '邀請好友' }[panel] ?? '會員帳號'" @click.self="dialog.close()" @close="panel = ''">
+      <div v-if="panel" class="tg-dialog-body">
+        <button class="tg-close" aria-label="關閉" @click="dialog.close()"><PinoyIcon name="close" :size="22" /></button>
+        <template v-if="panel === 'menu'">
+          <a class="tg-brand" :href="homeUrl" aria-label="西八狗 首頁"><img :src="logo" alt="" width="628" height="208" /></a>
+          <div class="tg-drawer-auth">
+            <button class="tg-secondary" @click="openPanel('login')">登入</button>
+            <button class="tg-primary" @click="openPanel('register')">註冊</button>
+          </div>
+          <button v-for="item in views" :key="item.id" class="tg-drawer-link" @click="showGames(item.id)">
+            <img :src="icon(item.icon || item.id)" alt="" />{{ item.name }}<PinoyIcon name="right" :size="16" />
+          </button>
+          <BannerTypeSwitch v-if="!requestedGame" compact v-bind="bannerLabels" />
+          <GameBrightnessControl compact label="遊戲圖片亮度" />
+          <button class="tg-secondary tg-watch" @click="dialog.close(); welcoming = true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z" /></svg>看註冊動畫</button>
+          <a class="tg-back" :href="baseUrl"><PinoyIcon name="left" :size="14" />專案入口</a>
+        </template>
+        <div v-else-if="panel === 'invite'" class="tg-invite">
+          <img :src="icon('gift')" alt="" />
+          <h2>邀請好友贈 1000 點</h2>
+          <p>複製連結，傳給好友一起玩。</p>
+          <input ref="inviteInput" class="tg-invite-link" :value="inviteUrl" readonly aria-label="邀請連結" @focus="$event.target.select()" />
+          <button class="tg-primary" @click="copyInvite">複製連結</button>
+          <p role="status">{{ copied || '示範活動，沒有實際發放點數。' }}</p>
+        </div>
+        <TwGolifeAccount v-else :key="panel" :mode="panel" @change-mode="openPanel" @registered="dialog.close(); welcoming = true" />
+      </div>
     </dialog>
+    <TwGolifeWelcome v-if="welcoming" @close="welcoming = false" />
   </div>
 </template>

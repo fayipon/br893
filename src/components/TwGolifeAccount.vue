@@ -1,9 +1,10 @@
 <script setup>
 import { computed, onUnmounted, reactive, ref } from 'vue'
 import { SMS_RESEND_SECONDS, checkRequest, officialLineLoginUrl, officialLobbyUrl } from '../twgolifeApi'
+import { preloadWelcome } from '../twgolifeWelcome'
 
 const props = defineProps({ mode: { type: String, required: true } })
-const emit = defineEmits(['change-mode'])
+const emit = defineEmits(['change-mode', 'registered'])
 const step = ref(1)
 const status = ref(null)
 const remaining = ref(0)
@@ -26,11 +27,16 @@ function submit() {
   }
   if (name === 'register') {
     step.value = 2
+    preloadWelcome()
     status.value = { text: '示範：官方流程會在這一步發送簡訊驗證碼，這裡可輸入任意內容。' }
     startCountdown()
     return
   }
-  status.value = { done: true, text: name === 'login' ? '示範完成，沒有實際登入。' : '示範完成，沒有建立帳號。' }
+  if (name === 'registerSms') {
+    emit('registered')
+    return
+  }
+  status.value = { done: true, text: '示範完成，沒有實際登入。' }
 }
 function resend() {
   startCountdown()
@@ -47,11 +53,11 @@ onUnmounted(() => window.clearInterval(timer))
       <p v-if="isRegister" class="tg-step">步驟 {{ step }} / 2　{{ step === 1 ? '會員資料' : '簡訊驗證' }}</p>
       <label>手機號碼<input v-model.trim="form.user_account" name="user_account" type="tel" inputmode="numeric" maxlength="10" placeholder="0912345678" :readonly="isRegister && step === 2" /></label>
       <template v-if="!isRegister || step === 1">
-        <label v-if="isRegister">暱稱<input v-model="form.user_nickname" name="user_nickname" type="text" placeholder="中英數 10 個字元內，確認後不得更改" /></label>
+          <label v-if="isRegister">暱稱<input v-model="form.user_nickname" name="user_nickname" type="text" placeholder="中英數 10 個字元內" /><small>確認後無法更改暱稱</small></label>
         <label>密碼<input v-model="form.user_password" name="user_password" type="password" autocomplete="off" placeholder="請輸入密碼" /></label>
         <template v-if="isRegister">
           <label>確認密碼<input v-model="form.re_user_password" name="re_user_password" type="password" autocomplete="off" placeholder="請再次輸入密碼" /></label>
-          <label>圖形驗證碼<span class="tg-inline"><input v-model="form.verify2" name="verify2" type="text" placeholder="任意輸入" /><span class="tg-captcha" aria-hidden="true">DEMO</span></span></label>
+            <label>圖形驗證碼<span class="tg-inline"><input v-model="form.verify2" name="verify2" type="text" placeholder="任意輸入" /><span class="tg-captcha" aria-hidden="true">示範</span></span></label>
         </template>
         <label class="tg-agree"><input v-model="agreed" type="checkbox" /><span>我已年滿 18 歲，並同意會員條款</span></label>
       </template>
