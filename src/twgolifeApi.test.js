@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
-import { checkRequest, filterGames, gameFrameUrl } from './twgolifeApi.js'
+import { canTry, checkRequest, filterGames, gameFrameUrl } from './twgolifeApi.js'
 
 const data = JSON.parse(readFileSync(new URL('./data/twgolife.json', import.meta.url)))
 const member = { user_account: '0912345678', user_nickname: '小明', user_password: 'demo1234', re_user_password: 'demo1234', verify2: 'abcd' }
@@ -11,6 +11,12 @@ test('catalog keeps the 112 captured games in their four categories', () => {
   assert.deepEqual(data.categories.map(({ id }) => filterGames(data.games, id).length), [61, 8, 34, 9])
   for (const id of data.latest) assert.ok(data.games.some(game => game.id === id))
   for (const game of data.games) assert.ok(existsSync(new URL(`../public/${game.image}`, import.meta.url)), game.image)
+})
+
+test('games with a closed guest trial are flagged', () => {
+  assert.equal(data.games.filter(canTry).length, 89)
+  assert.ok(!filterGames(data.games, 'arcade').some(canTry))
+  assert.equal(canTry(undefined), false)
 })
 
 test('search matches name or exact id inside a category', () => {

@@ -6,7 +6,7 @@ TwGolife（`?page=twgolife`）的站名為「西八狗」，LOGO 為 `xibagou-lo
 
 進入大廳時會彈出吉娃娃大哥短片（`TwGolifePopup.vue`，與註冊成功視窗共用 `TwGolifeClip.vue` 外框），每個瀏覽工作階段一次，可從設定區的「看彈出視窗」重看。首頁主視覺輪播「註冊送 1000 點，爽的掉出來」、「每日登入送 1000 點」與「邀請好友贈 1000 點」三張，點擊分別開啟本機註冊、登入示範與可複製的邀請連結，沒有實際發放點數。女僕吉娃娃側臉露牙共 5 格，按順序排在 `register-maid.webp`，由 `TwGolifeHero.vue` 控制 4.8 秒循環。圖層定位、金額回彈與掃光效果與 BR893 共用 `HeroBanner.vue`，位置定義於 `src/data/twgolifeBanners.js`，每 8 秒換一張。關閉主視覺動態或啟用減少動態效果時顯示靜態版，動畫圖層載入失敗時也會顯示完整靜態圖。
 
-首頁顯示熱門推薦、最新遊戲與四個分類。`&category=all` 顯示全部 112 款，亦可指定 `slots`、`fishing`、`table`、`arcade` 或 `saved`。搜尋支援名稱或完整 ID。幸運轉盤隨機推薦遊戲。每日簽到和收藏分別以 `twgolife.checkins`、`twgolife.favorites` 儲存在本機瀏覽器。
+首頁顯示熱門推薦、最新遊戲與四個分類。`&category=all` 顯示全部 112 款，亦可指定 `slots`、`fishing`、`table`、`arcade` 或 `saved`。搜尋支援名稱或完整 ID。官方關閉訪客試玩的遊戲在 `src/data/twgolife.json` 標為 `"trial": false`，其餘顯示「試玩」標籤，點擊以 `&play=1` 直接開始。活動中心列出三個 1000 點活動，條件文字在 `src/data/twgolifePromotions.js`。收藏以 `twgolife.favorites` 儲存在本機瀏覽器。
 
 TwGolife 依 golifu.com 的註冊、登入、遊戲列表與單一遊戲四組接口製作。接口路徑與欄位集中在 `src/twgolifeApi.js`。2026-12-29 擷取的遊戲資料存放在 `src/data/twgolife.json`，名稱依圖示文字整理。`&game=遊戲ID` 開啟單一遊戲頁，按下試玩後以 iframe 載入 golifu.com 的訪客遊戲頁。該站沒有開放 CORS，因此註冊與登入只在本機檢查欄位，不送出資料。真實帳號操作連往官方網站。
 

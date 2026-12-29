@@ -106,7 +106,10 @@
 .tg-page .section-heading h2 img { filter: none; }
 .tg-page .game-count { font-size: 13px; }
 .tg-more { gap: 5px; border-radius: 8px; border: 1px solid var(--panel-border); background: #17493e; color: #f4e2b2; font-size: 13px; padding: 6px 10px; font-weight: 600; }
-.tg-game { display: block; min-width: 0; }
+.tg-game { position: relative; min-width: 0; }
+.tg-game > a:first-child { display: block; }
+.tg-trial { position: absolute; top: 0; right: 0; padding: 4px 4px 12px 12px; }
+.tg-trial span { display: block; padding: 3px 9px; border-radius: 99px; background: var(--primary-gradient); color: var(--on-accent); font-size: 13px; font-weight: 700; line-height: 1.4; box-shadow: 0 2px 5px #00130d99; }
 .tg-game img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; filter: brightness(var(--game-brightness)) drop-shadow(0 3px 4px #00130d6b); }
 .tg-page .game-grid { gap: 2cqi; }
 .tg-empty { display: grid; justify-items: center; gap: 18px; padding: 32px 12px; text-align: center; line-height: 1.8; overflow-wrap: anywhere; }
@@ -148,7 +151,8 @@
 .tg-save[aria-pressed='false'] img { filter: grayscale(1); }
 .tg-player { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; min-height: 320px; border: 1px solid var(--panel-border); border-radius: 16px; overflow: hidden; background: linear-gradient(#001f1a22, #021815bd), url('/assets/twgolife/moon-valley.webp') center / cover; }
 .tg-player > img { width: 135px; }
-.tg-player .tg-primary { padding-inline: 36px; font-size: 17px; }
+.tg-player > strong { font-size: 19px; color: var(--accent); }
+.tg-player .tg-primary { padding-inline: 36px; font-size: 17px; color: var(--on-accent); }
 .tg-player.playing { height: min(76svh, 760px); }
 .tg-player iframe { width: 100%; height: 100%; border: 0; background: #000; }
 .tg-player-note { margin: 12px 0 24px; font-size: 13px; line-height: 1.8; color: var(--text-secondary); }

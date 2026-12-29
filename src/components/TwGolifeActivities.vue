@@ -1,95 +1,47 @@
 <script setup>
-import { computed, nextTick, ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import PinoyIcon from './PinoyIcon.vue'
-import data from '../data/twgolife.json'
-import { localDay } from '../dailyPromotion'
+import { twgolifePromotions } from '../data/twgolifePromotions'
 
-defineProps({ homeUrl: String })
-defineEmits(['browse'])
-const activities = [
-  { id: 'calendar', title: '每日簽到' },
-  { id: 'wheel', title: '幸運轉盤' },
-  { id: 'chest', title: '新手指南' },
-]
+defineEmits(['register', 'login', 'invite'])
 const asset = path => `${import.meta.env.BASE_URL}${path}`
 const icon = name => asset(`assets/twgolife/${name}.webp`)
 const dialog = ref(null)
 const active = ref(null)
-const choice = ref(null)
-const spinning = ref(false)
-const checkins = ref([])
-const today = ref(localDay())
-const checked = computed(() => checkins.value.includes(today.value))
-const checkinKey = 'twgolife.checkins'
 
 async function open(item = { id: 'list', title: '活動中心' }) {
   active.value = item
-  today.value = localDay()
-  try {
-    const days = JSON.parse(localStorage.getItem(checkinKey))
-    if (Array.isArray(days)) checkins.value = days
-  } catch { /* Check-ins can also be kept in memory. */ }
-  if (!checked.value && checkins.value.length >= 7) checkins.value = []
   await nextTick()
   if (!dialog.value.open) dialog.value.showModal()
-}
-
-function checkIn() {
-  today.value = localDay()
-  if (checked.value) return
-  checkins.value.push(today.value)
-  try { localStorage.setItem(checkinKey, JSON.stringify(checkins.value)) } catch { /* Storage unavailable. */ }
-}
-
-function spin() {
-  choice.value = null
-  spinning.value = true
-}
-
-function pickGame() {
-  spinning.value = false
-  choice.value = data.games[Math.floor(Math.random() * data.games.length)]
+  dialog.value.scrollTop = 0
 }
 
 defineExpose({ open, active })
 </script>
 
 <template>
-  <dialog ref="dialog" class="tg-dialog" :aria-label="active?.title" @click.self="dialog.close()" @close="active = null; spinning = false; choice = null">
+  <dialog ref="dialog" class="tg-dialog" :aria-label="active?.title" @click.self="dialog.close()" @close="active = null">
     <div v-if="active" class="tg-dialog-body tg-event">
       <button class="tg-close" aria-label="關閉" @click="dialog.close()"><PinoyIcon name="close" :size="22" /></button>
+      <button v-if="active.id !== 'list'" class="tg-event-back" aria-label="返回活動中心" @click="open()"><PinoyIcon name="left" :size="20" /></button>
       <h2>{{ active.title }}</h2>
       <template v-if="active.id === 'list'">
-        <button v-for="item in activities" :key="item.id" class="tg-drawer-link" @click="open(item)"><img :src="icon(item.id)" alt="" />{{ item.title }}<PinoyIcon name="right" :size="16" /></button>
-      </template>
-      <template v-else-if="active.id === 'calendar'">
-        <img class="tg-event-icon" :src="icon('calendar')" alt="" />
-        <p>每天可簽到一次，集滿七天後次日重新累計。紀錄只儲存在這台裝置。</p>
-        <div class="tg-days" :aria-label="`已簽到 ${checkins.length} 天`">
-          <span v-for="n in 7" :key="n" :class="{ done: n <= checkins.length }">{{ n <= checkins.length ? '✓' : n }}</span>
-        </div>
-        <button class="tg-primary" :disabled="checked" @click="checkIn">{{ checked ? '今日已簽到' : '立即簽到' }}</button>
-      </template>
-      <template v-else-if="active.id === 'wheel'">
-        <div class="tg-event-icon tg-wheel">
-          <img :src="icon('wheel')" alt="" />
-          <span :class="{ spinning }" @animationend="pickGame" />
-          <img class="tg-pointer" :src="icon('wheel')" alt="" />
-        </div>
-        <p role="status">{{ choice ? '試試這款遊戲' : '轉動轉盤，隨機挑一款遊戲！' }}</p>
-        <a v-if="choice" class="tg-drawer-link" :href="`${homeUrl}&game=${choice.id}`">
-          <img :src="asset(choice.image)" alt="" />{{ choice.name }}<PinoyIcon name="right" :size="16" />
-        </a>
-        <button class="tg-primary" :disabled="spinning" @click="spin">{{ spinning ? '挑選中…' : choice ? '再轉一次' : '轉動轉盤' }}</button>
+        <button v-for="item in twgolifePromotions" :key="item.id" class="tg-promo-card" @click="open(item)">
+          <img :src="icon(item.image)" alt="" width="1152" height="512" />
+          <span><strong>{{ item.title }}</strong><small>{{ item.summary }}</small></span><PinoyIcon name="right" :size="16" />
+        </button>
       </template>
       <template v-else>
-        <img class="tg-event-icon" :src="icon('chest')" alt="" />
-        <ol>
-          <li>在大廳選擇分類，或點放大鏡搜尋名稱或 ID。</li>
-          <li>打開遊戲頁，點「開始試玩」即可使用訪客模式。部分遊戲需先登入官方網站。</li>
-          <li>點「加入收藏」，下次就能從這台裝置的「收藏」快速找到遊戲。</li>
-        </ol>
-        <button class="tg-primary" @click="dialog.close(); $emit('browse')">探索遊戲</button>
+        <img class="tg-promo-image" :src="icon(active.image)" alt="" width="1152" height="512" />
+        <dl class="tg-promo-facts">
+          <div v-for="[term, detail] in active.facts" :key="term"><dt>{{ term }}</dt><dd>{{ detail }}</dd></div>
+        </dl>
+        <h3>參加方式</h3>
+        <ol><li v-for="step in active.steps" :key="step">{{ step }}</li></ol>
+        <h3>活動規則</h3>
+        <ul><li v-for="rule in active.rules" :key="rule">{{ rule }}</li></ul>
+        <button class="tg-primary" @click="$emit(active.action); dialog.close()">{{ active.button }}</button>
+        <p class="tg-promo-note">示範活動，沒有實際發放點數。</p>
       </template>
     </div>
   </dialog>
@@ -98,18 +50,22 @@ defineExpose({ open, active })
 <style scoped>
 .tg-event { text-align: center; }
 .tg-event h2 { color: var(--accent); margin-bottom: 16px; font-size: 21px; }
-.tg-event p, .tg-event ol { color: var(--text-secondary); line-height: 1.8; font-size: 15px; }
-.tg-event ol { padding-left: 22px; text-align: left; }
+.tg-event p, .tg-event ol, .tg-event ul { color: var(--text-secondary); line-height: 1.8; font-size: 15px; }
+.tg-event ol, .tg-event ul { padding-left: 22px; text-align: left; }
 .tg-event li + li { margin-top: 10px; }
 .tg-event > .tg-primary { width: 100%; margin-top: 18px; }
-.tg-event-icon { height: 105px; margin: 12px auto 20px; }
-.tg-wheel { position: relative; width: 132px; height: 144px; }
-.tg-wheel span { position: absolute; left: 23px; top: 26px; width: 87px; height: 87px; border-radius: 50%; background: repeating-conic-gradient(from -22.5deg, #a5130b 0deg, #f52b18 44deg, #fff2c4 45deg, #ffe5a6 89deg, #a5130b 90deg); box-shadow: inset 0 1px 7px #602a16; }
-.tg-wheel span::after { content: ''; position: absolute; inset: 31%; border-radius: 50%; border: 2px solid #ffc756; background: radial-gradient(ellipse at 36% 20%, #ffffc8, #e5980e 48%, #9c420b); box-shadow: 0 2px 4px #562005; }
-.tg-pointer { position: absolute; inset: 0; clip-path: polygon(36% 0, 64% 0, 62% 14%, 50% 29%, 38% 14%); }
-.spinning { animation: tg-spin 1.25s cubic-bezier(.16, .65, .24, 1); }
-@keyframes tg-spin { to { transform: rotate(720deg); } }
-.tg-days { display: flex; gap: 5px; margin-top: 16px; }
-.tg-days span { display: grid; place-items: center; flex: 1; aspect-ratio: 1; border-radius: 9px; background: var(--surface-inset); color: var(--text-muted); }
-.tg-days .done { background: var(--primary-gradient); color: var(--on-accent); font-weight: bold; }
+.tg-event h3 { margin: 22px 0 8px; color: var(--accent); font-size: 16px; text-align: left; }
+.tg-event-back { position: absolute; left: 10px; top: 12px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--text-secondary); background: #0014103b; }
+.tg-promo-card { display: flex; flex-wrap: wrap; align-items: center; width: 100%; margin-bottom: 12px; border: 1px solid var(--panel-border); border-radius: 14px; overflow: hidden; background: var(--surface-inset); text-align: left; }
+.tg-promo-card > img { width: 100%; height: auto; }
+.tg-promo-card > span { flex: 1; min-width: 0; padding: 10px 14px 12px; }
+.tg-promo-card > svg { margin-right: 14px; }
+.tg-promo-card strong, .tg-promo-card small { display: block; }
+.tg-promo-card small { margin-top: 3px; color: var(--text-secondary); font-size: 13px; }
+.tg-promo-image { width: 100%; height: auto; border-radius: 12px; }
+.tg-promo-facts { margin: 14px 0 0; text-align: left; font-size: 15px; }
+.tg-promo-facts div { display: flex; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--panel-border); }
+.tg-promo-facts dt { flex: 0 0 64px; color: var(--text-muted); }
+.tg-promo-facts dd { margin: 0; }
+.tg-event .tg-promo-note { margin-top: 10px; font-size: 13px; }
 </style>

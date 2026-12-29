@@ -10,7 +10,7 @@ import TwGolifePopup from './TwGolifePopup.vue'
 import TwGolifeWelcome from './TwGolifeWelcome.vue'
 import { useGameBrightness } from '../gameBrightness'
 import data from '../data/twgolife.json'
-import { filterGames, gameFrameUrl } from '../twgolifeApi'
+import { canTry, filterGames, gameFrameUrl } from '../twgolifeApi'
 import '../styles/twgolife.css'
 
 const baseUrl = import.meta.env.BASE_URL
@@ -37,7 +37,8 @@ const keyword = ref('')
 const searchInput = ref(null)
 const searching = ref(false)
 const catalogue = ref(null)
-const playing = ref(false)
+// The list's 試玩 label links here with play=1 and starts right away.
+const playing = ref(canTry(game) && params.has('play'))
 const player = ref(null)
 const dialog = ref(null)
 const panel = ref('')
@@ -70,7 +71,7 @@ function toggleFavorite(id) {
   try { localStorage.setItem(favoritesKey, JSON.stringify(favorites.value)) } catch { /* Keep in memory. */ }
 }
 
-const featured = [495, 359, 344, 496, 449, 28, 497, 238, 156, 295, 299, 384, 459, 108, 120, 119, 296, 222].map(byId)
+const featured = [495, 138, 136, 496, 449, 28, 497, 259, 156, 295, 299, 288, 459, 108, 120, 119, 296, 222].map(byId)
 const batch = ref(0)
 const latest = data.latest.map(byId)
 const groups = data.categories.map(item => ({ ...item, games: filterGames(data.games, item.id) }))
@@ -177,13 +178,19 @@ async function play() {
             </section>
             <section class="tg-player" :class="{ playing }" aria-label="遊戲畫面">
               <iframe v-if="playing" ref="player" :src="gameFrameUrl(game.id)" :title="`${game.name} 試玩`" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-modals" referrerpolicy="no-referrer" />
+              <template v-else-if="!canTry(game)">
+                <img :src="asset(game.image)" alt="" />
+                <strong>官方未開放試玩</strong>
+                <a class="tg-primary" :href="categoryUrl('all')">看其他遊戲</a>
+                <small>有「試玩」標籤的遊戲可以直接玩</small>
+              </template>
               <template v-else>
                 <img :src="asset(game.image)" alt="" />
                 <button class="tg-primary" @click="play"><PinoyIcon name="gamepad" />開始試玩</button>
                 <small>訪客試玩由 golifu.com 提供</small>
               </template>
             </section>
-            <p class="tg-player-note">部分遊戲未開放訪客試玩，畫面可能是空白。<a :href="gameFrameUrl(game.id)" target="_blank" rel="noopener noreferrer">在新分頁開啟</a></p>
+            <p v-if="canTry(game)" class="tg-player-note">遊戲載入可能需要十幾秒。沒有畫面時，請<a :href="gameFrameUrl(game.id)" target="_blank" rel="noopener noreferrer">在新分頁開啟</a>。</p>
           </template>
           <div v-else class="tg-empty"><h1>找不到這款遊戲</h1><p>它可能已經下架，請回列表選擇其他遊戲。</p></div>
         </template>
@@ -191,7 +198,7 @@ async function play() {
         <template v-else>
           <h1 class="sr-only">西八狗 遊戲大廳</h1>
           <TwGolifeHero :home-url="homeUrl" :paused="!!panel || welcoming || greeting || !!activities?.active" @login="openPanel('login')" @register="openPanel('register')" @invite="copied = ''; openPanel('invite')" />
-          <TwGolifeActivities ref="activities" :home-url="homeUrl" @browse="showGames('all')" />
+          <TwGolifeActivities ref="activities" @register="openPanel('register')" @login="openPanel('login')" @invite="copied = ''; openPanel('invite')" />
 
           <div ref="catalogue" class="tg-catalogue">
             <div class="notice-search">
@@ -224,9 +231,10 @@ async function play() {
               <span v-else class="game-count" role="status">共 {{ section.games.length }} 款</span>
             </div>
             <div v-if="section.games.length" class="game-grid">
-              <a v-for="item in section.games" :key="item.id" class="tg-game" :href="gameUrl(item)">
-                <img :src="asset(item.image)" :alt="item.name" width="240" height="240" loading="lazy" decoding="async" />
-              </a>
+              <div v-for="item in section.games" :key="item.id" class="tg-game">
+                <a :href="gameUrl(item)"><img :src="asset(item.image)" :alt="item.name" width="240" height="240" loading="lazy" decoding="async" /></a>
+                <a v-if="canTry(item)" class="tg-trial" :href="`${gameUrl(item)}&play=1`" :aria-label="`試玩 ${item.name}`"><span>試玩</span></a>
+              </div>
             </div>
             <div v-else class="tg-empty">
               <template v-if="keyword.trim()">

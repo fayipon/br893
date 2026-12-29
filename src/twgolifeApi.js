@@ -18,6 +18,9 @@ export const officialLineLoginUrl = `${API_ORIGIN}/index/init.html`
 // 官方的 iframe 遊戲頁，載入後會自行呼叫 go3.html 並開啟試玩網址。
 export const gameFrameUrl = id => `${API_ORIGIN}/index/win_scr.html?id=${encodeURIComponent(id)}`
 
+// 官方關閉訪客試玩的遊戲在 twgolife.json 標為 "trial": false。
+export const canTry = game => !!game && game.trial !== false
+
 const labels = {
   user_account: '手機號碼',
   user_nickname: '暱稱',
