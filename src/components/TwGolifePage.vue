@@ -6,6 +6,7 @@ import GameBrightnessControl from './GameBrightnessControl.vue'
 import TwGolifeAccount from './TwGolifeAccount.vue'
 import TwGolifeActivities from './TwGolifeActivities.vue'
 import TwGolifeHero from './TwGolifeHero.vue'
+import TwGolifePopup from './TwGolifePopup.vue'
 import TwGolifeWelcome from './TwGolifeWelcome.vue'
 import { useGameBrightness } from '../gameBrightness'
 import data from '../data/twgolife.json'
@@ -42,6 +43,15 @@ const dialog = ref(null)
 const panel = ref('')
 const activities = ref(null)
 const welcoming = ref(false)
+// The greeting opens by itself once per browser session, on the lobby only.
+const greeting = ref(false)
+const greetedKey = 'twgolife.greeted'
+if (!requestedGame) {
+  try {
+    greeting.value = !sessionStorage.getItem(greetedKey)
+    sessionStorage.setItem(greetedKey, '1')
+  } catch { /* Without storage it would open on every page, so leave it closed. */ greeting.value = false }
+}
 const inviteUrl = new URL(homeUrl, location.href).href
 const inviteInput = ref(null)
 const copied = ref('')
@@ -140,7 +150,7 @@ async function play() {
       <a class="tg-secondary" :href="baseUrl"><PinoyIcon name="left" :size="16" />專案入口</a>
       <BannerTypeSwitch v-if="!requestedGame" compact v-bind="bannerLabels" />
       <GameBrightnessControl compact label="遊戲圖片亮度" />
-      <button class="tg-secondary tg-watch" @click="welcoming = true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z" /></svg>看註冊動畫</button>
+      <button class="tg-secondary tg-watch" @click="welcoming = true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z" /></svg>看註冊動畫</button><button class="tg-secondary tg-watch" @click="greeting = true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z" /></svg>看彈出視窗</button>
     </aside>
 
     <div class="mobile-shell tg-shell">
@@ -180,7 +190,7 @@ async function play() {
 
         <template v-else>
           <h1 class="sr-only">西八狗 遊戲大廳</h1>
-          <TwGolifeHero :home-url="homeUrl" :paused="!!panel || welcoming || !!activities?.active" @login="openPanel('login')" @register="openPanel('register')" @invite="copied = ''; openPanel('invite')" />
+          <TwGolifeHero :home-url="homeUrl" :paused="!!panel || welcoming || greeting || !!activities?.active" @login="openPanel('login')" @register="openPanel('register')" @invite="copied = ''; openPanel('invite')" />
           <TwGolifeActivities ref="activities" :home-url="homeUrl" @browse="showGames('all')" />
 
           <div ref="catalogue" class="tg-catalogue">
@@ -266,7 +276,7 @@ async function play() {
           </button>
           <BannerTypeSwitch v-if="!requestedGame" compact v-bind="bannerLabels" />
           <GameBrightnessControl compact label="遊戲圖片亮度" />
-          <button class="tg-secondary tg-watch" @click="dialog.close(); welcoming = true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z" /></svg>看註冊動畫</button>
+          <button class="tg-secondary tg-watch" @click="dialog.close(); welcoming = true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z" /></svg>看註冊動畫</button><button class="tg-secondary tg-watch" @click="dialog.close(); greeting = true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z" /></svg>看彈出視窗</button>
           <a class="tg-back" :href="baseUrl"><PinoyIcon name="left" :size="14" />專案入口</a>
         </template>
         <div v-else-if="panel === 'invite'" class="tg-invite">
@@ -280,6 +290,7 @@ async function play() {
         <TwGolifeAccount v-else :key="panel" :mode="panel" @change-mode="openPanel" @registered="dialog.close(); welcoming = true" />
       </div>
     </dialog>
+    <TwGolifePopup v-if="greeting" @close="greeting = false" @register="greeting = false; openPanel('register')" />
     <TwGolifeWelcome v-if="welcoming" @close="welcoming = false" />
   </div>
 </template>

@@ -234,6 +234,17 @@
         "public/assets/twgolife/invite-say-gray.webp",
         "public/assets/twgolife/invite-spit.webp"
       ]
+    },
+    {
+      "name": "彈出視窗 · 吉娃娃大哥",
+      "method": "ffmpeg 剪輯",
+      "sources": [
+        "Threads 短片（作者 okla1030）約 66.5 秒至片尾，保留作者標示；公開前需取得授權"
+      ],
+      "files": [
+        "public/assets/twgolife/popup/boss.mp4",
+        "public/assets/twgolife/popup/boss.webp"
+      ]
     }
   ]
 }

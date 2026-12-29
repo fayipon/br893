@@ -4,7 +4,7 @@
 
 TwGolife（`?page=twgolife`）的站名為「西八狗」，LOGO 為 `xibagou-logo.svg`（橫式，內嵌去背狗圖）與 `xibagou.webp`（分頁圖示），沿用 BR893 的 520px 置中版型與三欄遊戲牆，採用翡翠綠、香檳金和月夜山水背景。桌面右側與側邊選單可調整主視覺動態及遊戲圖片亮度，與其他站共用瀏覽器偏好。圖檔位於 `public/assets/twgolife/`，生成提示詞和圖檔對照收錄在 `design/twgolife-generation.json` 與 `design/twgolife-banners-generation.json`。
 
-首頁主視覺輪播「註冊送 1000 點，爽的掉出來」、「每日登入送 1000 點」與「邀請好友贈 1000 點」三張，點擊分別開啟本機註冊、登入示範與可複製的邀請連結，沒有實際發放點數。女僕吉娃娃側臉露牙共 5 格，按順序排在 `register-maid.webp`，由 `TwGolifeHero.vue` 控制 4.8 秒循環。圖層定位、金額回彈與掃光效果與 BR893 共用 `HeroBanner.vue`，位置定義於 `src/data/twgolifeBanners.js`，每 8 秒換一張。關閉主視覺動態或啟用減少動態效果時顯示靜態版，動畫圖層載入失敗時也會顯示完整靜態圖。
+進入大廳時會彈出吉娃娃大哥短片（`TwGolifePopup.vue`），每個瀏覽工作階段一次，可從設定區的「看彈出視窗」重看。首頁主視覺輪播「註冊送 1000 點，爽的掉出來」、「每日登入送 1000 點」與「邀請好友贈 1000 點」三張，點擊分別開啟本機註冊、登入示範與可複製的邀請連結，沒有實際發放點數。女僕吉娃娃側臉露牙共 5 格，按順序排在 `register-maid.webp`，由 `TwGolifeHero.vue` 控制 4.8 秒循環。圖層定位、金額回彈與掃光效果與 BR893 共用 `HeroBanner.vue`，位置定義於 `src/data/twgolifeBanners.js`，每 8 秒換一張。關閉主視覺動態或啟用減少動態效果時顯示靜態版，動畫圖層載入失敗時也會顯示完整靜態圖。
 
 首頁顯示熱門推薦、最新遊戲與四個分類。`&category=all` 顯示全部 112 款，亦可指定 `slots`、`fishing`、`table`、`arcade` 或 `saved`。搜尋支援名稱或完整 ID。幸運轉盤隨機推薦遊戲。每日簽到和收藏分別以 `twgolife.checkins`、`twgolife.favorites` 儲存在本機瀏覽器。
 
