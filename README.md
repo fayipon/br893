@@ -1,6 +1,8 @@
 # Project Hub / BR893 首頁設計
 
-根目錄為卡片式專案入口，提供 **BR893**、**Jito** 與 **PinoyPlay** 三張卡片，皆有 **Design**、**演示站** 兩個並排按鈕，進入各自的本地設計展示與靜態首頁。Jito 與 PinoyPlay 卡片頁尾另提供尺寸預覽。桌面並排、手機單欄，卡片內容集中在 `src/components/ProjectHub.vue` 的 `projects` 清單。BR893 與 Jito 共用 `DesignPage.vue`；PinoyPlay 使用獨立的 `PinoyDesignPage.vue`，Back to site 返回所屬演示站。
+根目錄為卡片式專案入口，提供 **BR893**、**Jito**、**PinoyPlay** 與 **TwGolife** 四張卡片，前三張有 **Design**、**演示站** 兩個並排按鈕，進入各自的本地設計展示與靜態首頁。Jito 與 PinoyPlay 卡片頁尾另提供尺寸預覽。桌面並排、手機單欄，卡片內容集中在 `src/components/ProjectHub.vue` 的 `projects` 清單。BR893 與 Jito 共用 `DesignPage.vue`；PinoyPlay 使用獨立的 `PinoyDesignPage.vue`，Back to site 返回所屬演示站。
+
+TwGolife（`?page=twgolife`）依 golifu.com 的註冊、登入、遊戲列表與單一遊戲四組接口製作。接口路徑與欄位集中在 `src/twgolifeApi.js`；2026-12-29 擷取的 112 款遊戲、四個分類與最新遊戲存放在 `src/data/twgolife.json`，名稱依圖示文字整理。`&category=` 開啟分類，`&game=遊戲ID` 開啟單一遊戲頁，按下試玩後以 iframe 載入 golifu.com 的訪客遊戲頁。該站沒有開放 CORS，因此註冊與登入只在本機檢查欄位，不送出資料；真實帳號操作連往官方網站。
 
 PinoyPlay 參照 https://pinoy.go-meow.com/ 首頁：紅白藍品牌、520px 中央白色框體與淡陰影、捲動時固定頂部的 Header、六個活動快捷入口、九個廠商共 81 張遊戲卡片、底部導航與說明區。PinoyPlay 浮水印以同一背景連續鋪滿頁面與桌面兩側。第一張 Banner 使用已核准的 Slot Daily Rebate（最高 1.5% / ALL SLOT GAMES），第二張保留原站品牌主視覺。右側提供「專案入口」、Banner type switch、Game brightness；切換 Banner 模式控制人物與文字入場及標題掃光，亮度調整遊戲卡片，設定與其他站共用並持久保存。手機選單內也可調整這兩項設定。活動入口開啟本地規則彈窗；View all 提供廠商篩選與搜尋，帳號與遊戲僅有示意預覽，沒有帳號提交、金流或遊戲服務。所有圖片均為本地素材，來源記錄於 `design/pinoyplay-reference-catalog.json`，遊戲資料集中於 `src/data/pinoyplay.json`，樣式位於 `src/styles/pinoyplay.css`。Design 頁提供色票、字體、圖示、Banner 與遊戲亮度展示。
 

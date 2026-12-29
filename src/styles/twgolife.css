@@ -1,0 +1,87 @@
+.twgolife-theme { background: #f0a51c; color-scheme: light; scrollbar-color: #c98a2b #f8e6bd; }
+.twgolife-theme body { min-width: 0; background: linear-gradient(#ffefa0, #f0a51c 900px); color: #43210b; font-family: Arial, 'Microsoft JhengHei', sans-serif; }
+.tg-shell { width: 100%; max-width: 860px; min-height: 100svh; margin: auto; display: flex; flex-direction: column; background: #fffaf0; box-shadow: 0 0 40px rgb(120 60 0 / 18%); }
+.tg-shell main { flex: 1; padding: 22px 24px 36px; }
+.tg-page :is(.tg-rail, .tg-tabs) { scrollbar-width: thin; scrollbar-color: #dfc18e transparent; }
+.tg-page a { color: inherit; text-decoration: none; }
+.tg-page :is(a, button, input, iframe):focus-visible { outline: 3px solid #1f6fd1; outline-offset: 2px; }
+.tg-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 66px; padding: 10px 24px; background: #8f1d1d; color: #fff; }
+.tg-header > div { display: flex; gap: 8px; }
+.tg-brand { display: flex; align-items: center; font: 700 25px/1 'Baloo 2', Arial, sans-serif; }
+.tg-brand b { color: #ffd35c; }
+.tg-brand span { display: grid; place-items: center; width: 34px; height: 34px; margin-right: 9px; border-radius: 10px; background: #ffd35c; color: #8f1d1d; font-size: 23px; }
+.tg-primary, .tg-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.tg-primary { background: #ffc933; color: #4a1808; }
+.tg-secondary { border: 1px solid #c98a2b; background: #fff; color: #7b2914; }
+.tg-secondary:disabled { opacity: .65; cursor: default; }
+.tg-section + .tg-section { margin-top: 30px; }
+.tg-section h2 { margin: 0; font-size: 19px; }
+.tg-rail { display: flex; gap: 12px; margin-top: 12px; padding: 4px 4px 10px; overflow-x: auto; }
+.tg-rail .tg-game { flex: 0 0 116px; }
+.tg-game { min-width: 0; display: block; }
+.tg-game img { display: block; width: 100%; height: auto; }
+.tg-game span { display: block; margin-top: 6px; overflow: hidden; font-size: 13px; line-height: 1.4; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.tg-list-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.tg-search { display: flex; align-items: center; gap: 8px; width: min(100%, 230px); min-height: 42px; padding: 0 12px; border: 1px solid #dfc18e; border-radius: 10px; background: #fff; color: #7a5a36; }
+.tg-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: none; color: #43210b; font-size: 16px; }
+.tg-search:focus-within { outline: 3px solid #1f6fd1; }
+.tg-page ::placeholder { color: #80684c; opacity: 1; }
+.tg-tabs { display: flex; gap: 8px; margin: 14px 0 18px; padding: 3px; overflow-x: auto; }
+.tg-tabs button { flex: 1 0 auto; min-height: 44px; padding: 8px 14px; border-radius: 10px; background: #f8e6bd; color: #6a3413; font-size: 14px; font-weight: 700; }
+.tg-tabs button[aria-pressed='true'] { background: #8f1d1d; color: #fff; }
+.tg-tabs small { margin-left: 6px; font-size: 12px; font-weight: 400; }
+.tg-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 14px; }
+.tg-section > h2 + .tg-grid { margin-top: 14px; }
+.tg-empty { padding: 48px 16px; text-align: center; line-height: 1.8; }
+.tg-empty button { margin-top: 14px; }
+.tg-back { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; font-size: 14px; }
+.tg-game-head { display: flex; align-items: center; gap: 18px; margin: 8px 0 18px; }
+.tg-game-head img { width: 96px; height: 96px; }
+.tg-game-head h1 { margin: 5px 0; font-size: 25px; line-height: 1.3; }
+.tg-game-head :is(small, p) { color: #7a5634; font-size: 13px; }
+.tg-player { display: grid; place-items: center; height: min(76svh, 760px); overflow: hidden; border-radius: 14px; background: #2b0d0a; }
+.tg-player iframe { width: 100%; height: 100%; border: 0; background: #000; }
+.tg-player-note { margin: 10px 0 30px; font-size: 13px; color: #7a5634; }
+.tg-player-note a, .tg-official a { margin-left: 8px; color: #8f1d1d; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.tg-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 24px; border-top: 1px solid #ecd7ab; color: #7a5634; font-size: 12px; }
+.tg-footer a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; font-weight: 700; }
+.tg-dialog { width: min(420px, calc(100% - 28px)); max-height: calc(100dvh - 28px); margin: auto; padding: 0; overflow: auto; border: 0; border-radius: 18px; background: #fffaf0; color: #43210b; }
+.tg-dialog::backdrop { background: rgb(43 13 10 / 72%); }
+.tg-dialog-body { padding: 18px 22px 22px; }
+.tg-close { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 -8px 4px auto; }
+.tg-segment { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 12px; background: #f8e6bd; }
+.tg-segment button { min-height: 42px; border-radius: 9px; font-size: 15px; font-weight: 700; }
+.tg-segment button[aria-pressed='true'] { background: #8f1d1d; color: #fff; }
+.tg-notice { margin: 14px 0; padding: 11px 13px; border-radius: 10px; background: #fff0c2; font-size: 13px; line-height: 1.6; }
+.tg-notice strong { display: block; }
+.tg-step { font-size: 13px; font-weight: 700; color: #8f1d1d; }
+.tg-account form { display: grid; gap: 13px; }
+.tg-account label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+.tg-account input:not([type='checkbox']) { width: 100%; min-width: 0; min-height: 46px; padding: 0 13px; border: 1px solid #dfc18e; border-radius: 10px; background: #fff; color: #43210b; font-size: 16px; }
+.tg-account input[readonly] { background: #f6ecd8; }
+.tg-inline { display: grid; grid-template-columns: 1fr 112px; gap: 9px; }
+.tg-captcha { display: grid; place-items: center; border-radius: 10px; background: #43210b; color: #ffd35c; font-size: 17px; letter-spacing: 4px; }
+.tg-account .tg-agree { display: flex; align-items: center; font-weight: 400; min-height: 32px; }
+.tg-agree input { width: 20px; height: 20px; accent-color: #8f1d1d; }
+.tg-status { padding: 10px 12px; border-radius: 9px; background: #e4f2df; color: #24511b; font-size: 13px; line-height: 1.6; }
+.tg-status.error { background: #fde3df; color: #8f1d1d; }
+.tg-official { margin-top: 18px; font-size: 13px; line-height: 2; }
+.tg-official span { display: block; }
+.tg-official a { margin: 0 16px 0 0; }
+@media (max-width: 640px) {
+  .tg-header { padding-inline: 14px; min-height: 60px; }
+  .tg-brand { font-size: 21px; }
+  .tg-brand span { width: 30px; height: 30px; margin-right: 7px; font-size: 20px; }
+  .tg-header :is(.tg-primary, .tg-secondary) { padding-inline: 13px; min-height: 40px; }
+  .tg-shell main { padding: 16px 14px 30px; }
+  .tg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px 10px; }
+  .tg-list-head { gap: 10px; }
+  .tg-search { width: 190px; }
+  .tg-page .tg-tabs { gap: 5px; scrollbar-width: none; }
+  .tg-tabs button { padding-inline: 7px; }
+  .tg-tabs small { margin-left: 3px; }
+  .tg-rail .tg-game { flex-basis: 98px; }
+  .tg-player { height: 74svh; margin-inline: -14px; border-radius: 0; }
+  .tg-footer { padding-inline: 14px; }
+}
+@media (max-width: 350px) { .tg-brand { font-size: 18px; } .tg-list-head { flex-wrap: wrap; } .tg-search { width: 100%; } }
