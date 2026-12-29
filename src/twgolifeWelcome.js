@@ -1,7 +1,7 @@
 const asset = name => `${import.meta.env.BASE_URL}assets/twgolife/welcome/${name}`
 
 export const welcomeClip = asset('welcome.mp4')
-export const clipStart = 0
+export const welcomePoster = asset('welcome.webp')
 
 let coins
 export function coinSound() {
